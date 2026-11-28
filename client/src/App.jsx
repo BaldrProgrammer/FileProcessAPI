@@ -53,7 +53,7 @@ function App() {
         <HauptContext.Provider value={{
             thema, menu, ordnernAusgewahlt, dateienAusgewahlt
         }}>
-            <div className='app' onClick={appOnClick} onContextMenu={handleContextMenu}>
+            <div className='app' onClick={appOnClick}>
                 {menu && (
                     <OrdnerDateiKontextMenu setMenu={setMenu}/>
                 )}
