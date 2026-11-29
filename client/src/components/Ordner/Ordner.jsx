@@ -40,11 +40,15 @@ function Ordner(props) {
              onMouseLeave={ordnerMausAus}
         >
             <div className="einOrdner">
-                {(istAktiv ||
-                    context.ordnernAusgewahlt.includes(props.args.id) ||
-                    context.ordnernAusgewahlt.length > 0 ||
-                    context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Ordner' setOrdnernAusgewahlt={props.setOrdnernAusgewahlt}/>}
-                <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>
+                <div className='wahlenCheckboxVerpackung'>
+                    {(istAktiv ||
+                        context.ordnernAusgewahlt.includes(props.args.id) ||
+                        context.ordnernAusgewahlt.length > 0 ||
+                        context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Ordner' setOrdnernAusgewahlt={props.setOrdnernAusgewahlt}/>}
+                </div>
+                <div className="ordnerIconVerpackung">
+                    <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>
+                </div>
                 <div className='ordnerName'>{props.args.name}</div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>

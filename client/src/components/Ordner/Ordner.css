@@ -29,10 +29,14 @@
     width: 1632px;
 }
 
-.ordnerIcon {
-    position: absolute;
-    top: 15px;
-    left: 80px;
+.wahlenCheckboxVerpackung {
+    width: 80px;
+    height: 50px;
+}
+
+.ordnerIconVerpackung {
+    width: 30px;
+    height: 50px;
 }
 
 .einOrdner div {
@@ -45,8 +49,7 @@
 }
 
 .ordnerName {
-    margin-left: 110px;
-    width: 840px;
+    width: 912px;
 }
 
 
@@ -55,6 +58,5 @@
 }
 
 .ordnerGrosse {
-    left: 1322px;
     width: 300px;
 }
