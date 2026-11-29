@@ -45,9 +45,9 @@ function Ordner(props) {
                     context.ordnernAusgewahlt.length > 0 ||
                     context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Ordner' setOrdnernAusgewahlt={props.setOrdnernAusgewahlt}/>}
                 <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>
-                <p className='ordnerName'>{props.args.name}</p>
-                <p className='ordnerAnderung'>{props.args.letztAnderung}</p>
-                <p className='ordnerGrosse'>--</p>
+                <div className='ordnerName'>{props.args.name}</div>
+                <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
+                <div className='ordnerGrosse'>--</div>
             </div>
         </div>
     )

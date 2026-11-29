@@ -12,7 +12,10 @@
 }
 
 .einOrdner {
-    position: absolute;
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
     height: 50px;
 }
 
@@ -32,8 +35,7 @@
     left: 80px;
 }
 
-.einOrdner p {
-    position: absolute;
+.einOrdner div {
     display: flex;
     align-items: center;
     height: 50px;
@@ -43,13 +45,12 @@
 }
 
 .ordnerName {
-    left: 110px;
+    margin-left: 110px;
     width: 840px;
 }
 
 
 .ordnerAnderung {
-    left: 1022px;
     width: 300px;
 }
 
