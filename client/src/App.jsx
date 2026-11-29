@@ -50,15 +50,21 @@ function App() {
         setMenu(null);
     }
 
-    useEffect(() => {
+    useEffect(() => { // haupt useEffect
         function tasteDrucken(e) {
+            if (e.key === 'Escape') {
+                if (ordnernAusgewahlt.length > 0 || dateienAusgewahlt.length > 0) {
+                    setOrdnernAusgewahlt([])
+                    setDateienAusgewahlt([])
+                }
+            }
         }
 
         window.addEventListener('keydown', tasteDrucken)
         return () => {
             window.removeEventListener('keydown', tasteDrucken)
         }
-    }, [])
+    }, [ordnernAusgewahlt, dateienAusgewahlt])
 
     return (
         <HauptContext.Provider value={{
