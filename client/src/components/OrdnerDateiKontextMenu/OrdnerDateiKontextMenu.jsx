@@ -16,7 +16,7 @@ function OrdnerDateiKontextMenu(props) {
     const context = useContext(HauptContext)
 
     return (
-        <div className='KontextMenu' style={{left: context.menu.x, top: context.menu.y}} onClick={(e) => {
+        <div className='KontextMenu' style={{left: context.menu.x<1670 ? context.menu.x : context.menu.x-250, top: context.menu.y<660 ? context.menu.y : context.menu.y-306}} onClick={(e) => {
             e.stopPropagation();
             props.setMenu(null);
         }}>

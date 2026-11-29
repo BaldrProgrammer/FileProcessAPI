@@ -39,6 +39,7 @@ function App() {
 
     function handleContextMenu(e) {
         e.preventDefault();
+        console.log()
         setMenu({x: e.clientX, y: e.clientY});
     }
 
