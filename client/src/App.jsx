@@ -50,6 +50,18 @@ function App() {
         setMenu(null);
     }
 
+    useEffect(() => {
+        function tasteDrucken(e) {
+            console.log('f')
+        }
+
+        window.addEventListener('keydown', tasteDrucken)
+
+        return (
+            window.removeEventListener('keydown', tasteDrucken)
+        )
+    }, [])
+
     return (
         <HauptContext.Provider value={{
             thema, menu, ordnernAusgewahlt, dateienAusgewahlt
