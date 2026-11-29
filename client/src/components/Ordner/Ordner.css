@@ -34,24 +34,26 @@
 
 .einOrdner p {
     position: absolute;
-    top: 16px;
-    margin: 0;
+    display: flex;
+    align-items: center;
+    height: 50px;
     font-size: 17px;
-    width: max-content;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .ordnerName {
     left: 110px;
-    max-width: 840px;
+    width: 840px;
 }
 
 
 .ordnerAnderung {
     left: 1022px;
+    width: 300px;
 }
 
 .ordnerGrosse {
     left: 1322px;
+    width: 300px;
 }
