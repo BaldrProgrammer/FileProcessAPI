@@ -12,7 +12,10 @@
 }
 
 .datei {
-    position: absolute;
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
     height: 50px;
 }
 
@@ -26,32 +29,34 @@
     width: 1632px;
 }
 
-.dateiIcon {
-    position: absolute;
-    top: 15px;
-    left: 80px;
+.wahlenCheckboxVerpackung {
+    width: 80px;
+    height: 50px;
 }
 
-.datei p {
-    position: absolute;
-    top: 16px;
-    margin: 0;
+.dateiIconVerpackung {
+    width: 30px;
+    height: 50px;
+}
+
+.datei div {
+    display: flex;
+    align-items: center;
+    height: 50px;
     font-size: 17px;
-    width: max-content;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .dateiName {
-    left: 110px;
-    max-width: 840px;
+    width: 912px;
 }
 
 
 .dateiAnderung {
-    left: 1022px;
+    width: 300px;
 }
 
 .dateiGrosse {
-    left: 1322px;
+    width: 300px;
 }

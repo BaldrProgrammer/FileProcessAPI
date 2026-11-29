@@ -85,14 +85,18 @@ function Datei(props) {
               onMouseLeave={ordnerMausAus}
         >
             <div className="datei">
-                {(istAktiv ||
-                    context.dateienAusgewahlt.includes(props.args.id) ||
-                    context.ordnernAusgewahlt.length > 0 ||
-                    context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}
-                <img className='dateiIcon' src={icon} alt='' width='20px' height='20px'/>
-                <p className='dateiName'>{props.args.name}</p>
-                <p className='dateiAnderung'>{props.args.letztAnderung}</p>
-                <p className='dateiGrosse'>{props.args.grosse % 1 === 0 ? props.args.grosse : props.args.grosse.toFixed(1)}{MfI}</p>
+                <div className="wahlenCheckboxVerpackung">
+                    {(istAktiv ||
+                        context.dateienAusgewahlt.includes(props.args.id) ||
+                        context.ordnernAusgewahlt.length > 0 ||
+                        context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}
+                </div>
+                <div className="dateiIconVerpackung">
+                    <img className='dateiIcon' src={icon} alt='' width='20px' height='20px'/>
+                </div>
+                <div className='dateiName'>{props.args.name}</div>
+                <div className='dateiAnderung'>{props.args.letztAnderung}</div>
+                <div className='dateiGrosse'>{props.args.grosse % 1 === 0 ? props.args.grosse : props.args.grosse.toFixed(1)}{MfI}</div>
             </div>
         </div>
     )
