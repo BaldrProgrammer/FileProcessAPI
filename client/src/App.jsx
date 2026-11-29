@@ -52,14 +52,12 @@ function App() {
 
     useEffect(() => {
         function tasteDrucken(e) {
-            console.log('f')
         }
 
         window.addEventListener('keydown', tasteDrucken)
-
-        return (
+        return () => {
             window.removeEventListener('keydown', tasteDrucken)
-        )
+        }
     }, [])
 
     return (
