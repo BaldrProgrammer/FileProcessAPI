@@ -6,7 +6,9 @@ function FavoritenButton(props) {
     const context = useContext(HauptContext)
 
     function favoriteEintragen() {
-        console.log('FavoritenButton')
+        if (!context.favoritenObjekte.includes(props.id)) {
+            props.setFavoritenObjekte(...context.favoritenObjekte, props.id)
+        }
     }
 
     return (

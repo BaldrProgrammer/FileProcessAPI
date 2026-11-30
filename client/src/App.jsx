@@ -19,7 +19,7 @@ function App() {
 
     const [ordnernAusgewahlt, setOrdnernAusgewahlt] = useState([])
     const [dateienAusgewahlt, setDateienAusgewahlt] = useState([])
-    const [favoritenObjekte, setFavoritenObjekte] = useState([3])
+    const [favoritenObjekte, setFavoritenObjekte] = useState([3, 54])
 
     const ordnerRef = useRef(new Map())
     const dateiRef = useRef(new Map())
@@ -126,6 +126,7 @@ function App() {
                             setAktuellPfad={setAktuellPfad}
                             setDateienAusgewahlt={setDateienAusgewahlt}
                             setOrdnernAusgewahlt={setOrdnernAusgewahlt}
+                            setFavoritenObjekte={setFavoritenObjekte}
                             handleContextMenu={handleContextMenu}
                             setMenu={setMenu}
                         />
