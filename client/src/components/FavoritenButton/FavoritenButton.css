@@ -1,7 +1,18 @@
 .FavoritenButtonVerpackung {
-
+    display: flex;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
 }
 
 .FavoritenButton {
+    border: none;
+    background: none;
+    width: 20px;
+    height: 20px;
+}
 
+.FavoritenButtonIcon {
+    width: 20px;
+    height: 20px;
 }

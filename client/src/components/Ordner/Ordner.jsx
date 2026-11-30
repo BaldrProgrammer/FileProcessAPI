@@ -1,6 +1,7 @@
 import {useContext, useState} from "react";
 import {HauptContext} from "../../context/HauptContext.js";
 import WahlenCheckbox from '../WahlenCheckbox/WahlenCheckbox.jsx'
+import FavoritenButton from '../FavoritenButton/FavoritenButton.jsx'
 import './Ordner.css'
 import icon from '../../assets/dateiIcon/ordnerIcon.png'
 
@@ -51,7 +52,7 @@ function Ordner(props) {
                 </div>
                 <div className='ordnerName'>{props.args.name}</div>
                 <div className="favoritenButtonVerpackung">
-
+                    <FavoritenButton/>
                 </div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>
