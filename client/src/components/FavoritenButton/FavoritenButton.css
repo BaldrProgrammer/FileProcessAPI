@@ -11,9 +11,17 @@
 
 .FavoritenButton {
     border: none;
-    background-image: url("FavoritenHohlIcon.png");
     background-size: contain;
     width: 20px;
     height: 20px;
     cursor: pointer;
 }
+
+.FavoritenButton.inFavoriten {
+    background-image: url("FavoritenGefulltIcon.png");
+}
+
+.FavoritenButton.nichtFavoriten {
+    background-image: url("FavoritenHohlIcon.png");
+}
+
