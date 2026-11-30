@@ -39,6 +39,12 @@
     height: 50px;
 }
 
+.favoritenButtonVerpackung {
+    width: 50px;
+    height: 50px;
+    background: gray;
+}
+
 .einOrdner div {
     display: flex;
     align-items: center;
@@ -49,7 +55,7 @@
 }
 
 .ordnerName {
-    width: 912px;
+    width: 862px;
 }
 
 

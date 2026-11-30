@@ -50,6 +50,9 @@ function Ordner(props) {
                     <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>
                 </div>
                 <div className='ordnerName'>{props.args.name}</div>
+                <div className="favoritenButtonVerpackung">
+
+                </div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>
             </div>
