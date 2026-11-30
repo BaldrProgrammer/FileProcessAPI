@@ -10,13 +10,16 @@ function WahlenCheckbox(props) {
             if (!context.ordnernAusgewahlt.includes(props.id)) {
                 props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt, props.id])
             } else {
-                console.log(context.ordnernAusgewahlt)
                 context.ordnernAusgewahlt.splice(context.ordnernAusgewahlt.indexOf(props.id), 1)
-                console.log(context.ordnernAusgewahlt)
-                props.setOrdnernAusgewahlt(context.ordnernAusgewahlt)
+                props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt])
             }
         } else if (props.typ === 'Datei') {
-            props.setDateienAusgewahlt([...context.dateienAusgewahlt, props.id])
+            if (!context.dateienAusgewahlt.includes(props.id)) {
+                props.setDateienAusgewahlt([...context.dateienAusgewahlt, props.id])
+            } else {
+                context.dateienAusgewahlt.splice(context.dateienAusgewahlt.indexOf(props.id), 1)
+                props.setDateienAusgewahlt([...context.dateienAusgewahlt])
+            }
         }
     }
 
