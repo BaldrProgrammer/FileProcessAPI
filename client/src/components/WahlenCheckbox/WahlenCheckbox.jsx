@@ -7,7 +7,14 @@ function WahlenCheckbox(props) {
 
     function wahlen() {
         if (props.typ === 'Ordner') {
-            props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt, props.id])
+            if (!context.ordnernAusgewahlt.includes(props.id)) {
+                props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt, props.id])
+            } else {
+                console.log(context.ordnernAusgewahlt)
+                context.ordnernAusgewahlt.splice(context.ordnernAusgewahlt.indexOf(props.id), 1)
+                console.log(context.ordnernAusgewahlt)
+                props.setOrdnernAusgewahlt(context.ordnernAusgewahlt)
+            }
         } else if (props.typ === 'Datei') {
             props.setDateienAusgewahlt([...context.dateienAusgewahlt, props.id])
         }
