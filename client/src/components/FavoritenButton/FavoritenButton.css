@@ -1,3 +1,7 @@
+* {
+    background: none;
+}
+
 .FavoritenButtonVerpackung {
     display: flex;
     justify-content: center;
@@ -7,12 +11,9 @@
 
 .FavoritenButton {
     border: none;
-    background: none;
+    background-image: url("FavoritenHohlIcon.png");
+    background-size: contain;
     width: 20px;
     height: 20px;
-}
-
-.FavoritenButtonIcon {
-    width: 20px;
-    height: 20px;
+    cursor: pointer;
 }
