@@ -64,10 +64,10 @@ function Datei(props) {
         e.stopPropagation();
         props.setMenu(null)
         if (e.ctrlKey || e.metaKey) {
-            props.setDateienAusgewahlt([...context.dateienAusgewahlt, props.args.id])
+            props.setDateienAusgewahlt(new Set([...context.dateienAusgewahlt, props.args.id]))
         } else {
-            props.setOrdnernAusgewahlt([])
-            props.setDateienAusgewahlt([props.args.id])
+            props.setOrdnernAusgewahlt(new Set())
+            props.setDateienAusgewahlt(new Set([props.args.id]))
         }
     }
 
@@ -77,7 +77,7 @@ function Datei(props) {
 
 
     return (
-        <div  className={`dateiVerpackung ${context.dateienAusgewahlt.includes(props.args.id) ? 'ausgewahlt' : ''}`}
+        <div  className={`dateiVerpackung ${context.dateienAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
               ref={props.ref} onContextMenu={props.handleContextMenu}
               onClick={dateiWahlen}
               onDoubleClick={() => dateiOffnen(props.args.dateiPfad)}
@@ -87,9 +87,9 @@ function Datei(props) {
             <div className="datei">
                 <div className="wahlenCheckboxVerpackung">
                     {(istAktiv ||
-                        context.dateienAusgewahlt.includes(props.args.id) ||
-                        context.ordnernAusgewahlt.length > 0 ||
-                        context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}
+                        context.dateienAusgewahlt.has(props.args.id) ||
+                        context.ordnernAusgewahlt.size > 0 ||
+                        context.dateienAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}
                 </div>
                 <div className="dateiIconVerpackung">
                     <img className='dateiIcon' src={icon} alt='' width='20px' height='20px'/>

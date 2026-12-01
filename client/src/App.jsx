@@ -17,8 +17,8 @@ function App() {
     const [thema, setThema] = useState('hell')
     const [menu, setMenu] = useState(null);
 
-    const [ordnernAusgewahlt, setOrdnernAusgewahlt] = useState([])
-    const [dateienAusgewahlt, setDateienAusgewahlt] = useState([])
+    const [ordnernAusgewahlt, setOrdnernAusgewahlt] = useState(new Set())
+    const [dateienAusgewahlt, setDateienAusgewahlt] = useState(new Set())
     const [favoritenObjekte, setFavoritenObjekte] = useState(new Set())
 
     const ordnerRef = useRef(new Map())
@@ -45,8 +45,8 @@ function App() {
     }
 
     function appOnClick() {
-        setOrdnernAusgewahlt([])
-        setDateienAusgewahlt([])
+        setOrdnernAusgewahlt(new Set())
+        setDateienAusgewahlt(new Set())
 
         setMenu(null);
     }
@@ -54,9 +54,9 @@ function App() {
     useEffect(() => { // haupt useEffect
         function tasteDrucken(e) {
             if (e.key === 'Escape') {
-                if (ordnernAusgewahlt.length > 0 || dateienAusgewahlt.length > 0) {
-                    setOrdnernAusgewahlt([])
-                    setDateienAusgewahlt([])
+                if (ordnernAusgewahlt.size > 0 || dateienAusgewahlt.size > 0) {
+                    setOrdnernAusgewahlt(new Set())
+                    setDateienAusgewahlt(new Set())
                 }
             }
         }

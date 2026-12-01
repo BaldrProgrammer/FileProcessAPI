@@ -21,10 +21,10 @@ function Ordner(props) {
         e.stopPropagation();
         props.setMenu(null)
         if (e.ctrlKey || e.metaKey) {
-            props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt, props.args.id])
+            props.setOrdnernAusgewahlt(new Set([...context.ordnernAusgewahlt, props.args.id]))
         } else {
-            props.setDateienAusgewahlt([])
-            props.setOrdnernAusgewahlt([props.args.id])
+            props.setDateienAusgewahlt(new Set())
+            props.setOrdnernAusgewahlt(new Set([props.args.id]))
         }
     }
 
@@ -33,7 +33,7 @@ function Ordner(props) {
     }
 
     return (
-        <div className={`einOrdnerVerpackung ${context.ordnernAusgewahlt.includes(props.args.id) ? 'ausgewahlt' : ''}`}
+        <div className={`einOrdnerVerpackung ${context.ordnernAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
              ref={props.ref} onContextMenu={props.handleContextMenu}
              onClick={ordnerWahlen}
              onDoubleClick={() => ordnerOffnen(props.args.ordnerPfad)}
@@ -43,9 +43,9 @@ function Ordner(props) {
             <div className="einOrdner">
                 <div className='wahlenCheckboxVerpackung'>
                     {(istAktiv ||
-                        context.ordnernAusgewahlt.includes(props.args.id) ||
-                        context.ordnernAusgewahlt.length > 0 ||
-                        context.dateienAusgewahlt.length > 0) && <WahlenCheckbox id={props.args.id} typ='Ordner' setOrdnernAusgewahlt={props.setOrdnernAusgewahlt}/>}
+                        context.ordnernAusgewahlt.has(props.args.id) ||
+                        context.ordnernAusgewahlt.size > 0 ||
+                        context.dateienAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Ordner' setOrdnernAusgewahlt={props.setOrdnernAusgewahlt}/>}
                 </div>
                 <div className="ordnerIconVerpackung">
                     <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>

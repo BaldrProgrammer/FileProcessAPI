@@ -7,18 +7,18 @@ function WahlenCheckbox(props) {
 
     function wahlen() {
         if (props.typ === 'Ordner') {
-            if (!context.ordnernAusgewahlt.includes(props.id)) {
-                props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt, props.id])
+            if (!context.ordnernAusgewahlt.has(props.id)) {
+                props.setOrdnernAusgewahlt(new Set([...context.ordnernAusgewahlt, props.id]))
             } else {
-                context.ordnernAusgewahlt.splice(context.ordnernAusgewahlt.indexOf(props.id), 1)
-                props.setOrdnernAusgewahlt([...context.ordnernAusgewahlt])
+                context.ordnernAusgewahlt.delete(props.id)
+                props.setOrdnernAusgewahlt(new Set([...context.ordnernAusgewahlt]))
             }
         } else if (props.typ === 'Datei') {
-            if (!context.dateienAusgewahlt.includes(props.id)) {
-                props.setDateienAusgewahlt([...context.dateienAusgewahlt, props.id])
+            if (!context.dateienAusgewahlt.has(props.id)) {
+                props.setDateienAusgewahlt(new Set([...context.dateienAusgewahlt, props.id]))
             } else {
-                context.dateienAusgewahlt.splice(context.dateienAusgewahlt.indexOf(props.id), 1)
-                props.setDateienAusgewahlt([...context.dateienAusgewahlt])
+                context.dateienAusgewahlt.delete(props.id)
+                props.setDateienAusgewahlt(new Set([...context.dateienAusgewahlt]))
             }
         }
     }
@@ -27,7 +27,7 @@ function WahlenCheckbox(props) {
         <div className='WahlenCheckboxVerpackung' onClick={(e) => e.stopPropagation()}>
             <input className='WahlenCheckbox' id={`WahlenCheckbox${props.typ}${props.id}`} onChange={wahlen}
                    type={'checkbox'}
-                   checked={props.typ === 'Ordner' ? context.ordnernAusgewahlt.includes(props.id) : context.dateienAusgewahlt.includes(props.id)}/>
+                   checked={props.typ === 'Ordner' ? context.ordnernAusgewahlt.has(props.id) : context.dateienAusgewahlt.has(props.id)}/>
             <label htmlFor={`WahlenCheckbox${props.typ}${props.id}`}></label>
         </div>
     )
