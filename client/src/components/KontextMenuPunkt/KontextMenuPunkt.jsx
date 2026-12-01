@@ -1,16 +1,18 @@
 import './KontextMenuPunkt.css'
 import herunterladenIcon from '../../assets/punktIcon/punktIconHerunterladen.png'
 import teilenIcon from '../../assets/punktIcon/punktIconTeilen.png'
+import favoritenIcon from '../../assets/punktIcon/punktIconFavoriten.png'
 import umbenennenIcon from '../../assets/punktIcon/punktIconUmbenennen.png'
 import kopierenIcon from '../../assets/punktIcon/punktIconKopieren.png'
 import einfugenIcon from '../../assets/punktIcon/punktIconEinfugen.png'
 import ausschneidenIcon from '../../assets/punktIcon/punktIconAusschneiden.png'
-import eigenschaftenIcon from '../../assets/punktIcon/pinktIconEigenschaften.png'
+import eigenschaftenIcon from '../../assets/punktIcon/punktIconEigenschaften.png'
 import loschenIcon from '../../assets/punktIcon/punktIconLoschen.png'
 
 const BUTTONS_UND_ICONS = {
     Herunterladen: herunterladenIcon,
     Teilen: teilenIcon,
+    Favoriten: favoritenIcon,
     Umbenennen: umbenennenIcon,
     Kopieren: kopierenIcon,
     Einfugen: einfugenIcon,
@@ -47,6 +49,16 @@ function TeilenPunkt() {
 
     return (
         <KontextMenuPunkt text='Teilen' onClick={teilen}/>
+    )
+}
+
+function FavoritenPunkt() {
+    function favoriten() {
+        console.log('FavoritenPunkt')
+    }
+
+    return (
+        <KontextMenuPunkt text='Favoriten' onClick={favoriten}/>
     )
 }
 
@@ -113,6 +125,7 @@ function LoschenPunkt() {
 export {
     HerunterladenPunkt,
     TeilenPunkt,
+    FavoritenPunkt,
     UmbenennenPunkt,
     KopierenPunkt,
     EinfugenPunkt,

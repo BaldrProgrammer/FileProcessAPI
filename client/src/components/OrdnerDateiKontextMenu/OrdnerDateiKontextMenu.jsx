@@ -3,6 +3,7 @@ import {HauptContext} from "../../context/HauptContext.js";
 import {
     HerunterladenPunkt,
     TeilenPunkt,
+    FavoritenPunkt,
     UmbenennenPunkt,
     KopierenPunkt,
     EinfugenPunkt,
@@ -22,6 +23,7 @@ function OrdnerDateiKontextMenu(props) {
         }}>
             <HerunterladenPunkt/>
             <TeilenPunkt/>
+            <FavoritenPunkt/>
             <hr/>
             <UmbenennenPunkt/>
             <KopierenPunkt/>
