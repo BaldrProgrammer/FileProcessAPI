@@ -43,7 +43,6 @@ function Ordner(props) {
             <div className="einOrdner">
                 <div className='wahlenCheckboxVerpackung'>
                     {(istAktiv ||
-                        context.ordnernAusgewahlt.has(props.args.id) ||
                         context.ordnernAusgewahlt.size > 0 ||
                         context.dateienAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Ordner' setOrdnernAusgewahlt={props.setOrdnernAusgewahlt}/>}
                 </div>
@@ -52,7 +51,9 @@ function Ordner(props) {
                 </div>
                 <div className='ordnerName'>{props.args.name}</div>
                 <div className="favoritenButtonVerpackung">
-                    {istAktiv && <FavoritenButton id={props.args.id} setFavoritenObjekte={props.setFavoritenObjekte}/>}
+                    {(istAktiv ||
+                        context.ordnernAusgewahlt.size > 0 ||
+                        context.dateienAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} setFavoritenObjekte={props.setFavoritenObjekte}/>}
                 </div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>
