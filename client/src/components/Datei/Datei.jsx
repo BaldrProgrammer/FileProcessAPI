@@ -6,6 +6,7 @@ import audioIcon from '../../assets/dateiIcon/dateiIconAudio.png'
 import videoIcon from '../../assets/dateiIcon/dateiIconVideo.png'
 import textIcon from '../../assets/dateiIcon/dateiIconText.png'
 import WahlenCheckbox from "../WahlenCheckbox/WahlenCheckbox.jsx";
+import FavoritenButton from "../FavoritenButton/FavoritenButton.jsx";
 
 const DATEIENDUNGEN_UND_ICONS = {
     txt: textIcon,
@@ -87,7 +88,6 @@ function Datei(props) {
             <div className="datei">
                 <div className="wahlenCheckboxVerpackung">
                     {(istAktiv ||
-                        context.dateienAusgewahlt.has(props.args.id) ||
                         context.ordnernAusgewahlt.size > 0 ||
                         context.dateienAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}
                 </div>
@@ -95,6 +95,11 @@ function Datei(props) {
                     <img className='dateiIcon' src={icon} alt='' width='20px' height='20px'/>
                 </div>
                 <div className='dateiName'>{props.args.name}</div>
+                <div className="favoritenButtonVerpackung">
+                    {(istAktiv ||
+                        context.ordnernAusgewahlt.size > 0 ||
+                        context.dateienAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} typ='Datei' setFavoriteDateien={props.setFavoriteDateien}/>}
+                </div>
                 <div className='dateiAnderung'>{props.args.letztAnderung}</div>
                 <div className='dateiGrosse'>{props.args.grosse % 1 === 0 ? props.args.grosse : props.args.grosse.toFixed(1)}{MfI}</div>
             </div>

@@ -39,6 +39,11 @@
     height: 50px;
 }
 
+.favoritenButtonVerpackung {
+    width: 50px;
+    height: 50px;
+}
+
 .datei div {
     display: flex;
     align-items: center;
@@ -49,9 +54,8 @@
 }
 
 .dateiName {
-    width: 912px;
+    width: 862px;
 }
-
 
 .dateiAnderung {
     width: 300px;
