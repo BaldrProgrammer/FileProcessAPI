@@ -7,17 +7,19 @@ function FavoritenButton(props) {
 
     function favoriteEintragen(e) {
         e.stopPropagation()
-        if (!context.favoritenObjekte.has(props.id)) {
-            props.setFavoritenObjekte(new Set([...context.favoritenObjekte, props.id]))
-        } else {
-            context.favoritenObjekte.delete(props.id)
-            props.setFavoritenObjekte(new Set([...context.favoritenObjekte]))
+        if (props.typ === 'Ordner') {
+            if (!context.favoriteOrdnern.has(props.id)) {
+                props.setFavoriteOrdnern(new Set([...context.favoriteOrdnern, props.id]))
+            } else {
+                context.favoriteOrdnern.delete(props.id)
+                props.setFavoriteOrdnern(new Set([...context.favoriteOrdnern]))
+            }
         }
     }
 
     return (
         <div className='FavoritenButtonVerpackung'>
-            <button className={`FavoritenButton ${context.favoritenObjekte.has(props.id) ? 'inFavoriten' : 'nichtFavoriten'}`} onClick={favoriteEintragen}></button>
+            <button className={`FavoritenButton ${context.favoriteOrdnern.has(props.id) ? 'inFavoriten' : 'nichtFavoriten'}`} onClick={favoriteEintragen}></button>
         </div>
     )
 }

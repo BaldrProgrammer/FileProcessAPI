@@ -19,7 +19,8 @@ function App() {
 
     const [ordnernAusgewahlt, setOrdnernAusgewahlt] = useState(new Set())
     const [dateienAusgewahlt, setDateienAusgewahlt] = useState(new Set())
-    const [favoritenObjekte, setFavoritenObjekte] = useState(new Set())
+    const [favoriteOrdnern, setFavoriteOrdnern] = useState(new Set())
+    const [favoriteDateien, setFavoriteDateien] = useState(new Set())
 
     const ordnerRef = useRef(new Map())
     const dateiRef = useRef(new Map())
@@ -69,7 +70,7 @@ function App() {
 
     return (
         <HauptContext.Provider value={{
-            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoritenObjekte
+            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien
         }}>
             <div className='app' onClick={appOnClick}>
                 {menu && (
@@ -126,7 +127,7 @@ function App() {
                             setAktuellPfad={setAktuellPfad}
                             setDateienAusgewahlt={setDateienAusgewahlt}
                             setOrdnernAusgewahlt={setOrdnernAusgewahlt}
-                            setFavoritenObjekte={setFavoritenObjekte}
+                            setFavoriteOrdnern={setFavoriteOrdnern}
                             handleContextMenu={handleContextMenu}
                             setMenu={setMenu}
                         />
@@ -144,6 +145,7 @@ function App() {
                             args={datei}
                             setOrdnernAusgewahlt={setOrdnernAusgewahlt}
                             setDateienAusgewahlt={setDateienAusgewahlt}
+                            setFavoriteDateien={setFavoriteDateien}
                             handleContextMenu={handleContextMenu}
                             setMenu={setMenu}
                         />
