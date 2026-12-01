@@ -7,7 +7,7 @@ function FavoritenButton(props) {
 
     function favoriteEintragen() {
         if (!context.favoritenObjekte.includes(props.id)) {
-            props.setFavoritenObjekte(...context.favoritenObjekte, props.id)
+            props.setFavoritenObjekte([...context.favoritenObjekte, props.id])
         }
     }
 
