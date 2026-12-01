@@ -52,7 +52,7 @@ function Ordner(props) {
                 </div>
                 <div className='ordnerName'>{props.args.name}</div>
                 <div className="favoritenButtonVerpackung">
-                    <FavoritenButton id={props.args.id} setFavoritenObjekte={props.setFavoritenObjekte}/>
+                    {istAktiv && <FavoritenButton id={props.args.id} setFavoritenObjekte={props.setFavoritenObjekte}/>}
                 </div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>

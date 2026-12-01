@@ -5,7 +5,8 @@ import './FavoritenButton.css'
 function FavoritenButton(props) {
     const context = useContext(HauptContext)
 
-    function favoriteEintragen() {
+    function favoriteEintragen(e) {
+        e.stopPropagation()
         if (!context.favoritenObjekte.has(props.id)) {
             props.setFavoritenObjekte(new Set([...context.favoritenObjekte, props.id]))
         }
