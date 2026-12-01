@@ -9,6 +9,9 @@ function FavoritenButton(props) {
         e.stopPropagation()
         if (!context.favoritenObjekte.has(props.id)) {
             props.setFavoritenObjekte(new Set([...context.favoritenObjekte, props.id]))
+        } else {
+            context.favoritenObjekte.delete(props.id)
+            props.setFavoritenObjekte(new Set([...context.favoritenObjekte]))
         }
     }
 
