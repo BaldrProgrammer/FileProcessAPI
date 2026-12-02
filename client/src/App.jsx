@@ -41,8 +41,10 @@ function App() {
 
     function handleContextMenu(e) {
         e.preventDefault();
-        console.log()
-        setMenu({x: e.clientX, y: e.clientY});
+        if (menu === null) {
+            console.log()
+            setMenu({x: e.clientX, y: e.clientY});
+        }
     }
 
     function appOnClick() {
@@ -50,6 +52,13 @@ function App() {
         setDateienAusgewahlt(new Set())
 
         setMenu(null);
+    }
+
+    function appOnRightClick(e) {
+        if (menu !== null) {
+            e.preventDefault();
+            setMenu(null);
+        }
     }
 
     useEffect(() => { // haupt useEffect
@@ -72,7 +81,7 @@ function App() {
         <HauptContext.Provider value={{
             thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien
         }}>
-            <div className='app' onClick={appOnClick}>
+            <div className='app' onClick={appOnClick} onContextMenu={appOnRightClick}>
                 {menu && (
                     <OrdnerDateiKontextMenu setMenu={setMenu}/>
                 )}
