@@ -39,7 +39,7 @@ function App() {
         {id: 8, name: 'text.txt', dateiPfad: '/text.txt', letztAnderung: '13.11.26 00:08', grosse: 154},
     ])
 
-    function handleContextMenu(e) {
+    function handleContextMenu(e, props) {
         e.preventDefault();
         if (menu === null) {
             console.log()

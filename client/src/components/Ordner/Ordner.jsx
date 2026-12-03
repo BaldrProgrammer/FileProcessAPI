@@ -34,7 +34,7 @@ function Ordner(props) {
 
     return (
         <div className={`einOrdnerVerpackung ${context.ordnernAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
-             ref={props.ref} onContextMenu={props.handleContextMenu}
+             ref={props.ref} onContextMenu={() => {props.handleContextMenu({ id: `Ordner__${props.args.id}` })}}
              onClick={ordnerWahlen}
              onDoubleClick={() => ordnerOffnen(props.args.ordnerPfad)}
              onMouseEnter={ordnerMausEin}

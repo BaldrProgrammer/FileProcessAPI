@@ -32,9 +32,9 @@ function KontextMenuPunkt(props) {
     )
 }
 
-function HerunterladenPunkt() {
+function HerunterladenPunkt(props) {
     function herunterladen() {
-        console.log('HerunterladenPunkt')
+        console.log('HerunterladenPunkt auf ')
     }
 
     return (
@@ -42,7 +42,7 @@ function HerunterladenPunkt() {
     )
 }
 
-function TeilenPunkt() {
+function TeilenPunkt(props) {
     function teilen() {
         console.log('TeilenPunkt')
     }
@@ -52,7 +52,7 @@ function TeilenPunkt() {
     )
 }
 
-function FavoritenPunkt() {
+function FavoritenPunkt(props) {
     function favoriten() {
         console.log('FavoritenPunkt')
     }
@@ -62,7 +62,7 @@ function FavoritenPunkt() {
     )
 }
 
-function UmbenennenPunkt() {
+function UmbenennenPunkt(props) {
     function umbenennen() {
         console.log('UmbenennenPunkt')
     }
@@ -72,7 +72,7 @@ function UmbenennenPunkt() {
     )
 }
 
-function KopierenPunkt() {
+function KopierenPunkt(props) {
     function kopieren() {
         console.log('KopierenPunkt')
     }
@@ -82,7 +82,7 @@ function KopierenPunkt() {
     )
 }
 
-function EinfugenPunkt() {
+function EinfugenPunkt(props) {
     function einfugen() {
         console.log('EinfugenPunkt')
     }
@@ -92,7 +92,7 @@ function EinfugenPunkt() {
     )
 }
 
-function AusschneidenPunkt() {
+function AusschneidenPunkt(props) {
     function ausschneiden() {
         console.log('AusschneidenPunkt')
     }
@@ -102,7 +102,7 @@ function AusschneidenPunkt() {
     )
 }
 
-function EigenschaftenPunkt() {
+function EigenschaftenPunkt(props) {
     function eigenschaften() {
         console.log('EigenschaftenPunkt')
     }
