@@ -57,7 +57,25 @@ function TeilenPunkt() {
 
 function FavoritenPunkt() {
     function favoriten(kontext) {
-        console.log(`FavoritenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
+        const Typ = kontext.menu.id.split('__')[0]
+        const Id = kontext.menu.id.split('__')[1]
+        if (Typ === 'Ordner') {
+            if (!kontext.favoriteOrdnern.has(Id)) {
+                kontext.setFavoriteOrdnern(new Set([...kontext.favoriteOrdnern, Id]))
+                console.log(kontext.favoriteOrdnern)
+            } else {
+                console.log(kontext.favoriteOrdnern.keys())
+                kontext.favoriteOrdnern.delete(Id)
+                kontext.setFavoriteOrdnern(new Set([...kontext.favoriteOrdnern]))
+            }
+        } else if (Typ === 'Datei') {
+            if (!kontext.favoriteDateien.has(Id)) {
+                kontext.setFavoriteDateien(new Set([...kontext.favoriteDateien, Id]))
+            } else {
+                kontext.favoriteDateien.delete(Id)
+                kontext.setFavoriteDateien(new Set([...kontext.favoriteDateien]))
+            }
+        }
     }
 
     return (

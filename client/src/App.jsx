@@ -79,7 +79,8 @@ function App() {
 
     return (
         <HauptContext.Provider value={{
-            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien
+            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien,
+            setFavoriteOrdnern, setFavoriteDateien
         }}>
             <div className='app' onClick={appOnClick} onContextMenu={appOnRightClick}>
                 {menu && (
