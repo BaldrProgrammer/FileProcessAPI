@@ -1,3 +1,5 @@
+import {useContext} from "react";
+import {HauptContext} from "../../context/HauptContext.js";
 import './KontextMenuPunkt.css'
 import herunterladenIcon from '../../assets/punktIcon/punktIconHerunterladen.png'
 import teilenIcon from '../../assets/punktIcon/punktIconTeilen.png'
@@ -22,10 +24,11 @@ const BUTTONS_UND_ICONS = {
 }
 
 function KontextMenuPunkt(props) {
+    const kontext = useContext(HauptContext)
     let iconSchlussel = props.text.replace('ü', 'u').replace('ö', 'o')
 
     return (
-        <button className='KontextMenuPunkt' onClick={props.onClick}>
+        <button className='KontextMenuPunkt' onClick={() => {props.onClick(kontext)}}>
             <img src={BUTTONS_UND_ICONS[iconSchlussel]} alt='' width='30px'/>
             {props.text}
         </button>
@@ -33,8 +36,8 @@ function KontextMenuPunkt(props) {
 }
 
 function HerunterladenPunkt(props) {
-    function herunterladen() {
-        console.log('HerunterladenPunkt auf ')
+    function herunterladen(kontext) {
+        console.log(`HerunterladenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -43,8 +46,8 @@ function HerunterladenPunkt(props) {
 }
 
 function TeilenPunkt(props) {
-    function teilen() {
-        console.log('TeilenPunkt')
+    function teilen(kontext) {
+        console.log(`TeilenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -53,8 +56,8 @@ function TeilenPunkt(props) {
 }
 
 function FavoritenPunkt(props) {
-    function favoriten() {
-        console.log('FavoritenPunkt')
+    function favoriten(kontext) {
+        console.log(`FavoritenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -63,8 +66,8 @@ function FavoritenPunkt(props) {
 }
 
 function UmbenennenPunkt(props) {
-    function umbenennen() {
-        console.log('UmbenennenPunkt')
+    function umbenennen(kontext) {
+        console.log(`UmbenennenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -73,8 +76,8 @@ function UmbenennenPunkt(props) {
 }
 
 function KopierenPunkt(props) {
-    function kopieren() {
-        console.log('KopierenPunkt')
+    function kopieren(kontext) {
+        console.log(`KopierenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -83,8 +86,8 @@ function KopierenPunkt(props) {
 }
 
 function EinfugenPunkt(props) {
-    function einfugen() {
-        console.log('EinfugenPunkt')
+    function einfugen(kontext) {
+        console.log(`EinfugenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -93,8 +96,8 @@ function EinfugenPunkt(props) {
 }
 
 function AusschneidenPunkt(props) {
-    function ausschneiden() {
-        console.log('AusschneidenPunkt')
+    function ausschneiden(kontext) {
+        console.log(`AusschneidenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (
@@ -113,8 +116,8 @@ function EigenschaftenPunkt(props) {
 }
 
 function LoschenPunkt() {
-    function loschen() {
-        console.log('LoschenPunkt')
+    function loschen(kontext) {
+        console.log(`LoschenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
 
     return (

@@ -43,7 +43,7 @@ function App() {
         e.preventDefault();
         if (menu === null) {
             console.log()
-            setMenu({x: e.clientX, y: e.clientY});
+            setMenu({x: e.clientX, y: e.clientY, id: props.id});
         }
     }
 
