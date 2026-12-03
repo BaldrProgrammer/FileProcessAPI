@@ -58,13 +58,11 @@ function TeilenPunkt() {
 function FavoritenPunkt() {
     function favoriten(kontext) {
         const Typ = kontext.menu.id.split('__')[0]
-        const Id = kontext.menu.id.split('__')[1]
+        const Id = Number(kontext.menu.id.split('__')[1])
         if (Typ === 'Ordner') {
             if (!kontext.favoriteOrdnern.has(Id)) {
                 kontext.setFavoriteOrdnern(new Set([...kontext.favoriteOrdnern, Id]))
-                console.log(kontext.favoriteOrdnern)
             } else {
-                console.log(kontext.favoriteOrdnern.keys())
                 kontext.favoriteOrdnern.delete(Id)
                 kontext.setFavoriteOrdnern(new Set([...kontext.favoriteOrdnern]))
             }
