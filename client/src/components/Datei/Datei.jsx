@@ -79,7 +79,7 @@ function Datei(props) {
 
     return (
         <div  className={`dateiVerpackung ${context.dateienAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
-              ref={props.ref} onContextMenu={props.handleContextMenu}
+              ref={props.ref} onContextMenu={(e) => {props.handleContextMenu(e, { id: `Datei__${props.args.id}` })}}
               onClick={dateiWahlen}
               onDoubleClick={() => dateiOffnen(props.args.dateiPfad)}
               onMouseEnter={ordnerMausEin}
