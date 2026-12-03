@@ -10,10 +10,15 @@
     border-radius: 5px;
     font-size: 18px;
     text-align: left;
+    cursor: pointer;
 }
 
 .seitenButton:hover {
     background: rgb(220, 220, 220);
+}
+
+.seitenButton:active {
+    background: rgb(210, 210, 210);
 }
 
 .seitenButton.neuButton {
