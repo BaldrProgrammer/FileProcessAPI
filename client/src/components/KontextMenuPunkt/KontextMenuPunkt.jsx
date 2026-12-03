@@ -35,7 +35,7 @@ function KontextMenuPunkt(props) {
     )
 }
 
-function HerunterladenPunkt(props) {
+function HerunterladenPunkt() {
     function herunterladen(kontext) {
         console.log(`HerunterladenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -45,7 +45,7 @@ function HerunterladenPunkt(props) {
     )
 }
 
-function TeilenPunkt(props) {
+function TeilenPunkt() {
     function teilen(kontext) {
         console.log(`TeilenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -55,7 +55,7 @@ function TeilenPunkt(props) {
     )
 }
 
-function FavoritenPunkt(props) {
+function FavoritenPunkt() {
     function favoriten(kontext) {
         console.log(`FavoritenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -65,7 +65,7 @@ function FavoritenPunkt(props) {
     )
 }
 
-function UmbenennenPunkt(props) {
+function UmbenennenPunkt() {
     function umbenennen(kontext) {
         console.log(`UmbenennenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -75,7 +75,7 @@ function UmbenennenPunkt(props) {
     )
 }
 
-function KopierenPunkt(props) {
+function KopierenPunkt() {
     function kopieren(kontext) {
         console.log(`KopierenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -85,7 +85,7 @@ function KopierenPunkt(props) {
     )
 }
 
-function EinfugenPunkt(props) {
+function EinfugenPunkt() {
     function einfugen(kontext) {
         console.log(`EinfugenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -95,7 +95,7 @@ function EinfugenPunkt(props) {
     )
 }
 
-function AusschneidenPunkt(props) {
+function AusschneidenPunkt() {
     function ausschneiden(kontext) {
         console.log(`AusschneidenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
     }
@@ -105,7 +105,7 @@ function AusschneidenPunkt(props) {
     )
 }
 
-function EigenschaftenPunkt(props) {
+function EigenschaftenPunkt() {
     function eigenschaften() {
         console.log('EigenschaftenPunkt')
     }
