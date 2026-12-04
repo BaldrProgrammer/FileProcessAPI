@@ -63,11 +63,10 @@
 .sortTeil {
     position: absolute;
     margin: 0;
-    padding-left: 66px;
     top: 160px;
     left: 288px;
     height: 50px;
-    width: 1566px;
+    width: 1632px;
 }
 
 .sortTeil::after {
@@ -78,6 +77,11 @@
     background: rgb(185, 185, 185);
     bottom: 0;
     width: 100%;
+}
+
+.wahlenAlleVerpackung {
+    width: 66px;
+    height: 50px;
 }
 
 main {

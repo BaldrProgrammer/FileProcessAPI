@@ -118,6 +118,9 @@ function App() {
                     </div>
                 </div>
                 <div className="sortTeil">
+                    <div className="wahlenAlleVerpackung">
+
+                    </div>
                     <SortButton text='Name'/>
                     <SortButton text='Änderung'/>
                     <SortButton text='Größe'/>
