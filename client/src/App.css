@@ -2,16 +2,19 @@
     user-select: none;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-body {
+.app {
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
+    height: 100vh;
 }
 
 .seitenLeiste {
-    width: 288px;
-    height: 100vh;
+    flex: 0 0 15%;
+    min-width: 0;
     background: rgb(240, 240, 240);
 }
 
@@ -30,8 +33,8 @@ body {
 }
 
 .HauptVerpackung {
-    width: 1632px;
-    height: 100vh;
+    flex: 0 0 85%;
+    min-width: 0;
 }
 
 .oberTeil {
