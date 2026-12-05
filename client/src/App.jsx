@@ -10,6 +10,7 @@ import SeitenButton from "./components/SeitenButton/SeitenButton.jsx";
 import {HauptContext} from "./context/HauptContext.js";
 import {useState, useEffect, useRef} from 'react';
 import './App.css'
+import WahlenCheckbox from "./components/WahlenCheckbox/WahlenCheckbox.jsx";
 
 
 function App() {
@@ -79,8 +80,8 @@ function App() {
 
     return (
         <HauptContext.Provider value={{
-            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien,
-            setFavoriteOrdnern, setFavoriteDateien
+            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien, ordnerListe, dateiListe,
+            setOrdnernAusgewahlt, setDateienAusgewahlt, setFavoriteOrdnern, setFavoriteDateien
         }}>
             <div className='app' onClick={appOnClick} onContextMenu={appOnRightClick}>
                 {menu && (
@@ -120,7 +121,7 @@ function App() {
                     </div>
                     <div className="sortTeil">
                         <div className="wahlenAlleVerpackung">
-
+                            <WahlenCheckbox typ='Haupt' id='0'/>
                         </div>
                         <SortButton text='Name'/>
                         <SortButton text='Änderung'/>

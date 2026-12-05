@@ -6,7 +6,21 @@ function WahlenCheckbox(props) {
     const context = useContext(HauptContext)
 
     function wahlen() {
-        if (props.typ === 'Ordner') {
+        if (props.typ === 'Haupt') {
+            let Ordnern = []
+            let Dateien = []
+
+            for (let i= 0; i < Object.keys(context.ordnerListe).length; i++) {
+                Ordnern.push(context.ordnerListe[i]['id'])
+                console.log(Ordnern)
+            }
+            for (let i= 0; i < Object.keys(context.dateiListe).length; i++) {
+                Dateien.push(context.dateiListe[i]['id'])
+                console.log(Dateien)
+            }
+            context.setOrdnernAusgewahlt(new Set(Ordnern))
+            context.setDateienAusgewahlt(new Set(Dateien))
+        } else if (props.typ === 'Ordner') {
             if (!context.ordnernAusgewahlt.has(props.id)) {
                 props.setOrdnernAusgewahlt(new Set([...context.ordnernAusgewahlt, props.id]))
             } else {
