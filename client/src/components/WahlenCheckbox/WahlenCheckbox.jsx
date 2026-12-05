@@ -22,12 +22,13 @@ function WahlenCheckbox(props) {
             } else {
                 context.setObjekteAusgewahlt(new Set())
             }
+
         } else if (props.typ === 'Objekt') {
-            if (!context.setObjekteAusgewahlt.has(props.id)) {
-                props.setOrdnernAusgewahlt(new Set([...context.objekteAusgewahlt, props.id]))
+            if (!context.objekteAusgewahlt.has(props.id)) {
+                props.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.id]))
             } else {
-                context.setObjekteAusgewahlt.delete(props.id)
-                props.setOrdnernAusgewahlt(new Set([...context.objekteAusgewahlt]))
+                context.objekteAusgewahlt.delete(props.id)
+                props.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt]))
             }
         }
     }
@@ -36,7 +37,9 @@ function WahlenCheckbox(props) {
         <div className='WahlenCheckboxVerpackung' onClick={(e) => e.stopPropagation()}>
             <input className='WahlenCheckbox' id={`WahlenCheckbox${props.typ}${props.id}`} onChange={wahlen}
                    type={'checkbox'}
-                   checked={props.typ === 'Ordner' ? context.objekteAusgewahlt.has(props.id) : context.objekteAusgewahlt.has(props.id)}/>
+                   checked={props.typ === 'Objekt' ?
+                       context.objekteAusgewahlt.has(props.id)
+                       : context.objekteAusgewahlt.size===Object.keys(context.ordnerListe).length+Object.keys(context.dateiListe).length}/>
             <label htmlFor={`WahlenCheckbox${props.typ}${props.id}`}></label>
         </div>
     )
