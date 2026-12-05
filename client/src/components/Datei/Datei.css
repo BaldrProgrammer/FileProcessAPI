@@ -1,6 +1,7 @@
 .dateiVerpackung {
     width: 1632px;
     height: 50px;
+    border-bottom: 1px solid rgb(185, 185, 185);
 }
 
 .dateiVerpackung:hover {
@@ -16,17 +17,7 @@
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    height: 50px;
-}
-
-.datei::after {
-    position: absolute;
-    left: 0;
-    content: '';
-    height: 1px;
-    background: rgb(185, 185, 185);
-    bottom: 0;
-    width: 1632px;
+    height: 49px;
 }
 
 .wahlenCheckboxVerpackung {
