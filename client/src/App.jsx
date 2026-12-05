@@ -115,7 +115,7 @@ function App() {
                     </div>
                     <div className="sortTeil">
                         <div className="wahlenAlleVerpackung">
-                            {/*<WahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>*/}
+                            <WahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>
                         </div>
                         <SortButton text='Name'/>
                         <SortButton text='Änderung'/>
