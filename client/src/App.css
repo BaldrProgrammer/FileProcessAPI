@@ -7,8 +7,7 @@
 
 .app {
     display: flex;
-    flex-wrap: wrap;
-    height: 100vh;
+    height: 966px;
 }
 
 .seitenLeiste {
@@ -62,19 +61,11 @@
 }
 
 .sortTeil {
+    position: relative;
     margin: 0;
     height: 50px;
     width: 1632px;
-}
-
-.sortTeil::after {
-    position: absolute;
-    left: 0;
-    content: '';
-    height: 1px;
-    background: rgb(185, 185, 185);
-    bottom: 0;
-    width: 100%;
+    border-bottom: 1px solid rgb(185, 185, 185);
 }
 
 /*.wahlenAlleVerpackung {*/
