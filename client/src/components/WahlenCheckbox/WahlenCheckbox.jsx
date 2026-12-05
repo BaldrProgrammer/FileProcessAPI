@@ -7,19 +7,20 @@ function WahlenCheckbox(props) {
 
     function wahlen() {
         if (props.typ === 'Haupt') {
-            let Ordnern = []
-            let Dateien = []
+            if (!(context.ordnernAusgewahlt.size !== 0 || context.dateienAusgewahlt.size !== 0)) {
+                console.log(props.id)
+                let Ordnern = []
+                let Dateien = []
 
-            for (let i= 0; i < Object.keys(context.ordnerListe).length; i++) {
-                Ordnern.push(context.ordnerListe[i]['id'])
-                console.log(Ordnern)
+                for (let i= 0; i < Object.keys(context.ordnerListe).length; i++) { Ordnern.push(context.ordnerListe[i]['id']) }
+                for (let i= 0; i < Object.keys(context.dateiListe).length; i++) { Dateien.push(context.dateiListe[i]['id']) }
+
+                context.setOrdnernAusgewahlt(new Set(Ordnern))
+                context.setDateienAusgewahlt(new Set(Dateien))
+            } else {
+                context.setOrdnernAusgewahlt(new Set())
+                context.setDateienAusgewahlt(new Set())
             }
-            for (let i= 0; i < Object.keys(context.dateiListe).length; i++) {
-                Dateien.push(context.dateiListe[i]['id'])
-                console.log(Dateien)
-            }
-            context.setOrdnernAusgewahlt(new Set(Ordnern))
-            context.setDateienAusgewahlt(new Set(Dateien))
         } else if (props.typ === 'Ordner') {
             if (!context.ordnernAusgewahlt.has(props.id)) {
                 props.setOrdnernAusgewahlt(new Set([...context.ordnernAusgewahlt, props.id]))
