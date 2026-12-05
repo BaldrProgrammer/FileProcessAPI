@@ -18,8 +18,7 @@ function App() {
     const [thema, setThema] = useState('hell')
     const [menu, setMenu] = useState(null);
 
-    const [ordnernAusgewahlt, setOrdnernAusgewahlt] = useState(new Set())
-    const [dateienAusgewahlt, setDateienAusgewahlt] = useState(new Set())
+    const [objekteAusgewahlt, setObjekteAusgewahlt] = useState(new Set())
     const [favoriteOrdnern, setFavoriteOrdnern] = useState(new Set())
     const [favoriteDateien, setFavoriteDateien] = useState(new Set())
 
@@ -27,17 +26,17 @@ function App() {
     const dateiRef = useRef(new Map())
 
     const [ordnerListe, setOrdnerListe] = useState([
-        {id: 1, name: 'Austria', ordnerPfad: '/Austria', letztAnderung: '01.10.26 01:23'},
-        {id: 2, name: 'Czechia', ordnerPfad: '/Czechia', letztAnderung: '28.08.26 14:02'},
-        {id: 3, name: 'Germany', ordnerPfad: '/Germany', letztAnderung: '08.11.26 02:08'},
-        {id: 4, name: 'Hungary', ordnerPfad: '/Hungary', letztAnderung: '09.02.26 19:30'}
+        {id: 'Ordner__1', name: 'Austria', ordnerPfad: '/Austria', letztAnderung: '01.10.26 01:23'},
+        {id: 'Ordner__2', name: 'Czechia', ordnerPfad: '/Czechia', letztAnderung: '28.08.26 14:02'},
+        {id: 'Ordner__3', name: 'Germany', ordnerPfad: '/Germany', letztAnderung: '08.11.26 02:08'},
+        {id: 'Ordner__4', name: 'Hungary', ordnerPfad: '/Hungary', letztAnderung: '09.02.26 19:30'}
     ])
 
     const [dateiListe, setDateiListe] = useState([
-        {id: 5, name: 'photo.jpg', dateiPfad: '/photo.jpg', letztAnderung: '10.11.26 22:23', grosse: 5784},
-        {id: 6, name: 'audio.mp3', dateiPfad: '/audio.mp3', letztAnderung: '13.11.26 00:49', grosse: 2334875},
-        {id: 7, name: 'video.mp4', dateiPfad: '/video.mp4', letztAnderung: '13.11.26 01:10', grosse: 14354875},
-        {id: 8, name: 'text.txt', dateiPfad: '/text.txt', letztAnderung: '13.11.26 00:08', grosse: 154},
+        {id: 'Datei__1', name: 'photo.jpg', dateiPfad: '/photo.jpg', letztAnderung: '10.11.26 22:23', grosse: 5784},
+        {id: 'Datei__2', name: 'audio.mp3', dateiPfad: '/audio.mp3', letztAnderung: '13.11.26 00:49', grosse: 2334875},
+        {id: 'Datei__3', name: 'video.mp4', dateiPfad: '/video.mp4', letztAnderung: '13.11.26 01:10', grosse: 14354875},
+        {id: 'Datei__4', name: 'text.txt', dateiPfad: '/text.txt', letztAnderung: '13.11.26 00:08', grosse: 154},
     ])
 
     function handleContextMenu(e, props) {
@@ -49,9 +48,7 @@ function App() {
     }
 
     function appOnClick() {
-        setOrdnernAusgewahlt(new Set())
-        setDateienAusgewahlt(new Set())
-
+        setObjekteAusgewahlt(new Set())
         setMenu(null);
     }
 
@@ -65,10 +62,7 @@ function App() {
     useEffect(() => { // haupt useEffect
         function tasteDrucken(e) {
             if (e.key === 'Escape') {
-                if (ordnernAusgewahlt.size > 0 || dateienAusgewahlt.size > 0) {
-                    setOrdnernAusgewahlt(new Set())
-                    setDateienAusgewahlt(new Set())
-                }
+                if (objekteAusgewahlt.size > 0) { setObjekteAusgewahlt(new Set()) }
             }
         }
 
@@ -76,12 +70,12 @@ function App() {
         return () => {
             window.removeEventListener('keydown', tasteDrucken)
         }
-    }, [ordnernAusgewahlt, dateienAusgewahlt])
+    }, [objekteAusgewahlt])
 
     return (
         <HauptContext.Provider value={{
-            thema, menu, ordnernAusgewahlt, dateienAusgewahlt, favoriteOrdnern, favoriteDateien, ordnerListe, dateiListe,
-            setOrdnernAusgewahlt, setDateienAusgewahlt, setFavoriteOrdnern, setFavoriteDateien
+            thema, menu, objekteAusgewahlt, favoriteOrdnern, favoriteDateien, ordnerListe, dateiListe,
+            setObjekteAusgewahlt, setFavoriteOrdnern, setFavoriteDateien
         }}>
             <div className='app' onClick={appOnClick} onContextMenu={appOnRightClick}>
                 {menu && (
@@ -121,7 +115,7 @@ function App() {
                     </div>
                     <div className="sortTeil">
                         <div className="wahlenAlleVerpackung">
-                            <WahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>
+                            {/*<WahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>*/}
                         </div>
                         <SortButton text='Name'/>
                         <SortButton text='Änderung'/>
@@ -140,8 +134,7 @@ function App() {
                                 }}
                                 args={ordner}
                                 setAktuellPfad={setAktuellPfad}
-                                setDateienAusgewahlt={setDateienAusgewahlt}
-                                setOrdnernAusgewahlt={setOrdnernAusgewahlt}
+                                setObjekteAusgewahlt={setObjekteAusgewahlt}
                                 setFavoriteOrdnern={setFavoriteOrdnern}
                                 handleContextMenu={handleContextMenu}
                                 setMenu={setMenu}
@@ -158,8 +151,7 @@ function App() {
                                     }
                                 }}
                                 args={datei}
-                                setOrdnernAusgewahlt={setOrdnernAusgewahlt}
-                                setDateienAusgewahlt={setDateienAusgewahlt}
+                                setObjekteAusgewahlt={setObjekteAusgewahlt}
                                 setFavoriteDateien={setFavoriteDateien}
                                 handleContextMenu={handleContextMenu}
                                 setMenu={setMenu}

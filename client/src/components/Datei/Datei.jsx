@@ -65,10 +65,10 @@ function Datei(props) {
         e.stopPropagation();
         props.setMenu(null)
         if (e.ctrlKey || e.metaKey) {
-            props.setDateienAusgewahlt(new Set([...context.dateienAusgewahlt, props.args.id]))
+            props.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.args.id]))
         } else {
-            props.setOrdnernAusgewahlt(new Set())
-            props.setDateienAusgewahlt(new Set([props.args.id]))
+            props.setObjekteAusgewahlt(new Set())
+            props.setObjekteAusgewahlt(new Set([props.args.id]))
         }
     }
 
@@ -78,7 +78,7 @@ function Datei(props) {
 
 
     return (
-        <div  className={`dateiVerpackung ${context.dateienAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
+        <div  className={`dateiVerpackung ${context.objekteAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
               ref={props.ref} onContextMenu={(e) => {props.handleContextMenu(e, { id: `Datei__${props.args.id}` })}}
               onClick={dateiWahlen}
               onDoubleClick={() => dateiOffnen(props.args.dateiPfad)}
@@ -86,19 +86,19 @@ function Datei(props) {
               onMouseLeave={ordnerMausAus}
         >
             <div className="datei">
-                <div className="wahlenCheckboxVerpackung">
-                    {(istAktiv ||
-                        context.ordnernAusgewahlt.size > 0 ||
-                        context.dateienAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}
-                </div>
+                {/*<div className="wahlenCheckboxVerpackung">*/}
+                {/*    {(istAktiv ||*/}
+                {/*        context.ordnernAusgewahlt.size > 0 ||*/}
+                {/*        context.dateienAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Datei' setDateienAusgewahlt={props.setDateienAusgewahlt}/>}*/}
+                {/*</div>*/}
                 <div className="dateiIconVerpackung">
                     <img className='dateiIcon' src={icon} alt='' width='20px' height='20px'/>
                 </div>
                 <div className='dateiName'>{props.args.name}</div>
                 <div className="favoritenButtonVerpackung">
                     {(istAktiv ||
-                        context.ordnernAusgewahlt.size > 0 ||
-                        context.dateienAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} typ='Datei' setFavoriteDateien={props.setFavoriteDateien}/>}
+                        context.objekteAusgewahlt.size > 0 ||
+                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} typ='Datei' setFavoriteDateien={props.setFavoriteDateien}/>}
                 </div>
                 <div className='dateiAnderung'>{props.args.letztAnderung}</div>
                 <div className='dateiGrosse'>{props.args.grosse % 1 === 0 ? props.args.grosse : props.args.grosse.toFixed(1)}{MfI}</div>
