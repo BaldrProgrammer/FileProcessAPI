@@ -62,16 +62,17 @@
 
 .sortTeil {
     position: relative;
+    display: flex;
     margin: 0;
     height: 50px;
     width: 1632px;
     border-bottom: 1px solid rgb(185, 185, 185);
 }
 
-/*.wahlenAlleVerpackung {*/
-/*    width: 66px;*/
-/*    height: 50px;*/
-/*}*/
+.wahlenAlleVerpackung {
+    width: 66px;
+    height: 50px;
+}
 
 .dateiTeil {
     display: flex;
