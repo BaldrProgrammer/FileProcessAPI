@@ -100,69 +100,71 @@ function App() {
 
                     </div>
                 </aside>
-                <div className='oberTeil'>
-                    <Suchenfeld/>
-                    <div className='oberButtonsTeil'>
-                        <HellDunkelButton setThema={setThema}/>
+                <main className='HauptVerpackung'>
+                    <div className='oberTeil'>
+                        <Suchenfeld/>
+                        <div className='oberButtonsTeil'>
+                            <HellDunkelButton setThema={setThema}/>
+                        </div>
                     </div>
-                </div>
-                <div className='wegTeil'>
-                    <div className='wegDiv'>
-                        <WegButton text="⏴" welscheSeitePfeil=" LinkerPfeil"/>
-                        {aktuellPfad.split('/').toSpliced(0, 1).map((ordnerName, index) =>
-                            <WegButton text={ordnerName}
-                                       ordnerPfad={aktuellPfad.split('/').toSpliced(0, 1).slice(0, index + 1)}
-                                       idid={index} setAktuellPfad={setAktuellPfad} key={index}/>
-                        )}
-                        <WegButton text="⏵" welscheSeitePfeil=" RechterPfeil"/>
+                    <div className='wegTeil'>
+                        <div className='wegDiv'>
+                            <WegButton text="⏴" welscheSeitePfeil=" LinkerPfeil"/>
+                            {aktuellPfad.split('/').toSpliced(0, 1).map((ordnerName, index) =>
+                                <WegButton text={ordnerName}
+                                           ordnerPfad={aktuellPfad.split('/').toSpliced(0, 1).slice(0, index + 1)}
+                                           idid={index} setAktuellPfad={setAktuellPfad} key={index}/>
+                            )}
+                            <WegButton text="⏵" welscheSeitePfeil=" RechterPfeil"/>
+                        </div>
                     </div>
-                </div>
-                <div className="sortTeil">
-                    <div className="wahlenAlleVerpackung">
+                    <div className="sortTeil">
+                        <div className="wahlenAlleVerpackung">
 
+                        </div>
+                        <SortButton text='Name'/>
+                        <SortButton text='Änderung'/>
+                        <SortButton text='Größe'/>
                     </div>
-                    <SortButton text='Name'/>
-                    <SortButton text='Änderung'/>
-                    <SortButton text='Größe'/>
-                </div>
-                <main className="dateiTeil">
-                    {ordnerListe.map(ordner =>
-                        <Ordner
-                            key={ordner.id}
-                            ref={(elemente) => {
-                                if (elemente) {
-                                    ordnerRef.current.set(ordner.id, elemente)
-                                } else {
-                                    ordnerRef.current.delete(ordner.id)
-                                }
-                            }}
-                            args={ordner}
-                            setAktuellPfad={setAktuellPfad}
-                            setDateienAusgewahlt={setDateienAusgewahlt}
-                            setOrdnernAusgewahlt={setOrdnernAusgewahlt}
-                            setFavoriteOrdnern={setFavoriteOrdnern}
-                            handleContextMenu={handleContextMenu}
-                            setMenu={setMenu}
-                        />
-                    )}
-                    {dateiListe.map(datei =>
-                        <Datei
-                            key={datei.id}
-                            ref={(elemente) => {
-                                if (elemente) {
-                                    dateiRef.current.set(datei.id, elemente)
-                                } else {
-                                    dateiRef.current.delete(datei.id)
-                                }
-                            }}
-                            args={datei}
-                            setOrdnernAusgewahlt={setOrdnernAusgewahlt}
-                            setDateienAusgewahlt={setDateienAusgewahlt}
-                            setFavoriteDateien={setFavoriteDateien}
-                            handleContextMenu={handleContextMenu}
-                            setMenu={setMenu}
-                        />
-                    )}
+                    <div className="dateiTeil">
+                        {ordnerListe.map(ordner =>
+                            <Ordner
+                                key={ordner.id}
+                                ref={(elemente) => {
+                                    if (elemente) {
+                                        ordnerRef.current.set(ordner.id, elemente)
+                                    } else {
+                                        ordnerRef.current.delete(ordner.id)
+                                    }
+                                }}
+                                args={ordner}
+                                setAktuellPfad={setAktuellPfad}
+                                setDateienAusgewahlt={setDateienAusgewahlt}
+                                setOrdnernAusgewahlt={setOrdnernAusgewahlt}
+                                setFavoriteOrdnern={setFavoriteOrdnern}
+                                handleContextMenu={handleContextMenu}
+                                setMenu={setMenu}
+                            />
+                        )}
+                        {dateiListe.map(datei =>
+                            <Datei
+                                key={datei.id}
+                                ref={(elemente) => {
+                                    if (elemente) {
+                                        dateiRef.current.set(datei.id, elemente)
+                                    } else {
+                                        dateiRef.current.delete(datei.id)
+                                    }
+                                }}
+                                args={datei}
+                                setOrdnernAusgewahlt={setOrdnernAusgewahlt}
+                                setDateienAusgewahlt={setDateienAusgewahlt}
+                                setFavoriteDateien={setFavoriteDateien}
+                                handleContextMenu={handleContextMenu}
+                                setMenu={setMenu}
+                            />
+                        )}
+                    </div>
                 </main>
             </div>
         </HauptContext.Provider>
