@@ -10,7 +10,7 @@ import SeitenButton from "./components/SeitenButton/SeitenButton.jsx";
 import {HauptContext} from "./context/HauptContext.js";
 import {useState, useEffect, useRef} from 'react';
 import './App.css'
-import WahlenCheckbox from "./components/WahlenCheckbox/WahlenCheckbox.jsx";
+import AuswahlenCheckbox from "./components/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
 
 
 function App() {
@@ -114,8 +114,8 @@ function App() {
                         </div>
                     </div>
                     <div className="sortTeil">
-                        <div className="wahlenAlleVerpackung">
-                            <WahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>
+                        <div className="AuswahlenAlleVerpackung">
+                            <AuswahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>
                         </div>
                         {objekteAusgewahlt.size === 0 ?
                             <div className="sortButtons">
@@ -123,7 +123,7 @@ function App() {
                                 <SortButton text='Änderung'/>
                                 <SortButton text='Größe'/>
                             </div> :
-                            <div className="wahlenButtons">
+                            <div className="auswahlenButtons">
 
                             </div>
                         }

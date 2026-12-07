@@ -5,7 +5,7 @@ import abbildungIcon from '../../assets/dateiIcon/dateiIconBild.png'
 import audioIcon from '../../assets/dateiIcon/dateiIconAudio.png'
 import videoIcon from '../../assets/dateiIcon/dateiIconVideo.png'
 import textIcon from '../../assets/dateiIcon/dateiIconText.png'
-import WahlenCheckbox from "../WahlenCheckbox/WahlenCheckbox.jsx";
+import AuswahlenCheckbox from "../AuswahlenCheckbox/AuswahlenCheckbox.jsx";
 import FavoritenButton from "../FavoritenButton/FavoritenButton.jsx";
 
 const DATEIENDUNGEN_UND_ICONS = {
@@ -86,10 +86,10 @@ function Datei(props) {
               onMouseLeave={ordnerMausAus}
         >
             <div className="datei">
-                <div className="wahlenCheckboxVerpackung">
+                <div className="AuswahlenCheckboxVerpackung">
                     {(istAktiv ||
                         context.objekteAusgewahlt.size > 0 ||
-                        context.objekteAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Objekt' setObjekteAusgewahlt={props.setObjekteAusgewahlt}/>}
+                        context.objekteAusgewahlt.size > 0) && <AuswahlenCheckbox id={props.args.id} typ='Objekt' setObjekteAusgewahlt={props.setObjekteAusgewahlt}/>}
                 </div>
                 <div className="dateiIconVerpackung">
                     <img className='dateiIcon' src={icon} alt='' width='20px' height='20px'/>

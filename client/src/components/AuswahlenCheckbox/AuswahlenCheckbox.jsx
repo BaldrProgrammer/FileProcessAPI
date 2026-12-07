@@ -1,8 +1,8 @@
 import {useContext} from "react";
 import {HauptContext} from "../../context/HauptContext.js";
-import './WahlenCheckbox.css'
+import './AuswahlenCheckbox.css'
 
-function WahlenCheckbox(props) {
+function AuswahlenCheckbox(props) {
     const context = useContext(HauptContext)
 
     function wahlen() {
@@ -34,15 +34,15 @@ function WahlenCheckbox(props) {
     }
 
     return (
-        <div className='WahlenCheckboxVerpackung' onClick={(e) => e.stopPropagation()}>
-            <input className='WahlenCheckbox' id={`WahlenCheckbox${props.typ}${props.id}`} onChange={wahlen}
+        <div className='AuswahlenCheckboxVerpackung' onClick={(e) => e.stopPropagation()}>
+            <input className='AuswahlenCheckbox' id={`AuswahlenCheckbox${props.typ}${props.id}`} onChange={wahlen}
                    type={'checkbox'}
                    checked={props.typ === 'Objekt' ?
                        context.objekteAusgewahlt.has(props.id)
                        : context.objekteAusgewahlt.size===Object.keys(context.ordnerListe).length+Object.keys(context.dateiListe).length}/>
-            <label htmlFor={`WahlenCheckbox${props.typ}${props.id}`}></label>
+            <label htmlFor={`AuswahlenCheckbox${props.typ}${props.id}`}></label>
         </div>
     )
 }
 
-export default WahlenCheckbox
+export default AuswahlenCheckbox

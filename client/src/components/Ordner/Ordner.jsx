@@ -1,6 +1,6 @@
 import {useContext, useState} from "react";
 import {HauptContext} from "../../context/HauptContext.js";
-import WahlenCheckbox from '../WahlenCheckbox/WahlenCheckbox.jsx'
+import AuswahlenCheckbox from '../AuswahlenCheckbox/AuswahlenCheckbox.jsx'
 import FavoritenButton from '../FavoritenButton/FavoritenButton.jsx'
 import './Ordner.css'
 import icon from '../../assets/dateiIcon/ordnerIcon.png'
@@ -41,10 +41,10 @@ function Ordner(props) {
              onMouseLeave={ordnerMausAus}
         >
             <div className="einOrdner">
-                <div className='wahlenCheckboxVerpackung'>
+                <div className='AuswahlenCheckboxVerpackung'>
                     {(istAktiv ||
                         context.objekteAusgewahlt.size > 0 ||
-                        context.objekteAusgewahlt.size > 0) && <WahlenCheckbox id={props.args.id} typ='Objekt' setObjekteAusgewahlt={props.setObjekteAusgewahlt}/>}
+                        context.objekteAusgewahlt.size > 0) && <AuswahlenCheckbox id={props.args.id} typ='Objekt' setObjekteAusgewahlt={props.setObjekteAusgewahlt}/>}
                 </div>
                 <div className="ordnerIconVerpackung">
                     <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>

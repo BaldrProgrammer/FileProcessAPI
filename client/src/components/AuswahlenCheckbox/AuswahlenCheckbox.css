@@ -1,4 +1,4 @@
-input.WahlenCheckbox {
+input.AuswahlenCheckbox {
     appearance: none;
     -webkit-appearance: none;
     top: 0;
@@ -11,7 +11,7 @@ input.WahlenCheckbox {
     background: white;
 }
 
-input.WahlenCheckbox + label {
+input.AuswahlenCheckbox + label {
     position: absolute;
     display: inline-block;
     top: 0;
@@ -23,7 +23,7 @@ input.WahlenCheckbox + label {
     background-size: contain;
 }
 
-input.WahlenCheckbox:checked + label {
+input.AuswahlenCheckbox:checked + label {
     background-image: url("check.png");
     background-position: center;
     background-repeat: no-repeat;
