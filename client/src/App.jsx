@@ -117,9 +117,11 @@ function App() {
                         <div className="wahlenAlleVerpackung">
                             <WahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>
                         </div>
-                        <SortButton text='Name'/>
-                        <SortButton text='Änderung'/>
-                        <SortButton text='Größe'/>
+                        <div className="sortButtons">
+                            <SortButton text='Name'/>
+                            <SortButton text='Änderung'/>
+                            <SortButton text='Größe'/>
+                        </div>
                     </div>
                     <div className="dateiTeil">
                         {ordnerListe.map(ordner =>

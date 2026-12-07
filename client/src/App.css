@@ -74,6 +74,11 @@
     height: 50px;
 }
 
+.sortButtons {
+    width: 1550px;
+    height: 50px;
+}
+
 .dateiTeil {
     display: flex;
     flex-wrap: wrap;
