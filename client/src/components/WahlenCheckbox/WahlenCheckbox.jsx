@@ -7,7 +7,7 @@ function WahlenCheckbox(props) {
 
     function wahlen() {
         if (props.typ === 'Haupt') {
-            if (!(context.objekteAusgewahlt.size !== 0)) {
+            if (!(context.objekteAusgewahlt.size===Object.keys(context.ordnerListe).length+Object.keys(context.dateiListe).length)) {
                 console.log(props.id)
                 let Objekte = []
 
