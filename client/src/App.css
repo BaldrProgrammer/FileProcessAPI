@@ -79,6 +79,11 @@
     height: 50px;
 }
 
+.wahlenButtons {
+    width: 1550px;
+    height: 50px;
+}
+
 .dateiTeil {
     display: flex;
     flex-wrap: wrap;
