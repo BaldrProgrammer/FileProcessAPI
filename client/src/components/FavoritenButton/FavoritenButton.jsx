@@ -11,7 +11,7 @@ function FavoritenButton(props) {
             <button className={`FavoritenButton ${kontext.favoriteObjekte.has(props.id) ? 'inFavoriten' : 'nichtFavoriten'}`}
                     onClick={(e) => {
                         e.stopPropagation()
-                        FavoriteEintragen(kontext, props.id)}
+                        FavoriteEintragen({kontext: kontext, id: props.id})}
             }></button>
         </div>
     )

@@ -1,10 +1,12 @@
-function FavoriteEintragen(kontext, id) {
-    console.log(kontext.favoriteObjekte)
-    if (!kontext.favoriteObjekte.has(id)) {
-        kontext.setFavoriteObjekte(new Set([...kontext.favoriteObjekte, id]))
+function FavoriteEintragen(props) {
+    console.log(props)
+    const Id = props.id ? props.id : props.kontext.menu.id
+
+    if (!props.kontext.favoriteObjekte.has(Id)) {
+        props.kontext.setFavoriteObjekte(new Set([...props.kontext.favoriteObjekte, Id]))
     } else {
-        kontext.favoriteObjekte.delete(id)
-        kontext.setFavoriteObjekte(new Set([...kontext.favoriteObjekte]))
+        props.kontext.favoriteObjekte.delete(Id)
+        props.kontext.setFavoriteObjekte(new Set([...props.kontext.favoriteObjekte]))
     }
 }
 

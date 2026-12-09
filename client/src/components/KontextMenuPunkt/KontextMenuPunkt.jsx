@@ -56,13 +56,9 @@ function TeilenPunkt() {
     )
 }
 
-function FavoritenPunkt({ kontext, id }) {
-    console.log(kontext.menu)
-    const Typ = kontext.menu.id.split('__')[0]
-    const Id = Number(kontext.menu.id.split('__')[1])
-
+function FavoritenPunkt(kontext) {
     return (
-        <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext, Typ, Id)}}/>
+        <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext)}}/>
     )
 }
 
