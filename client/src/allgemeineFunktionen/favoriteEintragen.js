@@ -1,9 +1,9 @@
-function FavoriteEintragen(kontext, typ, Id) {
+function FavoriteEintragen(kontext, id) {
     console.log(kontext.favoriteObjekte)
-    if (!kontext.favoriteObjekte.has(Id)) {
-        kontext.setFavoriteObjekte(new Set([...kontext.favoriteObjekte, Id]))
+    if (!kontext.favoriteObjekte.has(id)) {
+        kontext.setFavoriteObjekte(new Set([...kontext.favoriteObjekte, id]))
     } else {
-        kontext.favoriteObjekte.delete(Id)
+        kontext.favoriteObjekte.delete(id)
         kontext.setFavoriteObjekte(new Set([...kontext.favoriteObjekte]))
     }
 }

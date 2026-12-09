@@ -14,17 +14,17 @@ import {
 import './OrdnerDateiKontextMenu.css'
 
 function OrdnerDateiKontextMenu(props) {
-    const context = useContext(HauptContext)
+    const kontext = useContext(HauptContext)
 
     return (
-        <div className='KontextMenu' style={{left: context.menu.x<1670 ? context.menu.x : context.menu.x-250, top: context.menu.y<660 ? context.menu.y : context.menu.y-306}} onClick={(e) => {
+        <div className='KontextMenu' style={{left: kontext.menu.x<1670 ? kontext.menu.x : kontext.menu.x-250, top: kontext.menu.y<660 ? kontext.menu.y : kontext.menu.y-306}} onClick={(e) => {
             e.stopPropagation();
             props.setMenu(null);
         }}>
             <HerunterladenPunkt/>
             <hr/>
             <TeilenPunkt/>
-            <FavoritenPunkt kontext={context}/>
+            <FavoritenPunkt kontext={kontext}/>
             <hr/>
             <UmbenennenPunkt/>
             <KopierenPunkt/>

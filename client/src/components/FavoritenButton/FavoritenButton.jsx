@@ -4,14 +4,14 @@ import FavoriteEintragen from '../../allgemeineFunktionen/favoriteEintragen.js'
 import './FavoritenButton.css'
 
 function FavoritenButton(props) {
-    const context = useContext(HauptContext)
+    const kontext = useContext(HauptContext)
 
     return (
         <div className='FavoritenButtonVerpackung'>
-            <button className={`FavoritenButton ${context.favoriteObjekte.has(props.id) ? 'inFavoriten' : 'nichtFavoriten'}`}
+            <button className={`FavoritenButton ${kontext.favoriteObjekte.has(props.id) ? 'inFavoriten' : 'nichtFavoriten'}`}
                     onClick={(e) => {
                         e.stopPropagation()
-                        FavoriteEintragen(context, props.id)}
+                        FavoriteEintragen(kontext, props.id)}
             }></button>
         </div>
     )

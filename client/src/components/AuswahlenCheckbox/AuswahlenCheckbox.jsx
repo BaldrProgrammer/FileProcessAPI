@@ -3,32 +3,32 @@ import {HauptContext} from "../../context/HauptContext.js";
 import './AuswahlenCheckbox.css'
 
 function AuswahlenCheckbox(props) {
-    const context = useContext(HauptContext)
+    const kontext = useContext(HauptContext)
 
     function wahlen() {
         if (props.typ === 'Haupt') {
-            if (!(context.objekteAusgewahlt.size===Object.keys(context.ordnerListe).length+Object.keys(context.dateiListe).length)) {
+            if (!(kontext.objekteAusgewahlt.size===Object.keys(kontext.ordnerListe).length+Object.keys(kontext.dateiListe).length)) {
                 console.log(props.id)
                 let Objekte = []
 
-                for (let i= 0; i < Object.keys(context.ordnerListe).length; i++) {
-                    Objekte.push(context.ordnerListe[i]['id'])
+                for (let i= 0; i < Object.keys(kontext.ordnerListe).length; i++) {
+                    Objekte.push(kontext.ordnerListe[i]['id'])
                 }
-                for (let i= 0; i < Object.keys(context.dateiListe).length; i++) {
-                    Objekte.push(context.dateiListe[i]['id'])
+                for (let i= 0; i < Object.keys(kontext.dateiListe).length; i++) {
+                    Objekte.push(kontext.dateiListe[i]['id'])
                 }
 
-                context.setObjekteAusgewahlt(new Set(Objekte))
+                kontext.setObjekteAusgewahlt(new Set(Objekte))
             } else {
-                context.setObjekteAusgewahlt(new Set())
+                kontext.setObjekteAusgewahlt(new Set())
             }
 
         } else if (props.typ === 'Objekt') {
-            if (!context.objekteAusgewahlt.has(props.id)) {
-                context.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.id]))
+            if (!kontext.objekteAusgewahlt.has(props.id)) {
+                kontext.setObjekteAusgewahlt(new Set([...kontext.objekteAusgewahlt, props.id]))
             } else {
-                context.objekteAusgewahlt.delete(props.id)
-                context.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt]))
+                kontext.objekteAusgewahlt.delete(props.id)
+                kontext.setObjekteAusgewahlt(new Set([...kontext.objekteAusgewahlt]))
             }
         }
     }
@@ -38,8 +38,8 @@ function AuswahlenCheckbox(props) {
             <input className='AuswahlenCheckbox' id={`AuswahlenCheckbox${props.typ}${props.id}`} onChange={wahlen}
                    type={'checkbox'}
                    checked={props.typ === 'Objekt' ?
-                       context.objekteAusgewahlt.has(props.id)
-                       : context.objekteAusgewahlt.size===Object.keys(context.ordnerListe).length+Object.keys(context.dateiListe).length}/>
+                       kontext.objekteAusgewahlt.has(props.id)
+                       : kontext.objekteAusgewahlt.size===Object.keys(kontext.ordnerListe).length+Object.keys(kontext.dateiListe).length}/>
             <label htmlFor={`AuswahlenCheckbox${props.typ}${props.id}`}></label>
         </div>
     )

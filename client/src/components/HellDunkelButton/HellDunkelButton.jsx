@@ -4,13 +4,13 @@ import {HauptContext} from "../../context/HauptContext.js";
 import './HellDunkelButton.css'
 
 function HellDunkelButton({ setThema }) {
-    const context = useContext(HauptContext)
+    const kontext = useContext(HauptContext)
     function modusWechseln() {
-        setThema(context.thema === 'hell' ? 'dunkel' : 'hell')
+        setThema(kontext.thema === 'hell' ? 'dunkel' : 'hell')
     }
 
     return (
-        <img className={`HellDunkelButton ${context.thema === 'hell' ? 'hell' : 'dunkel'}`} onClick={modusWechseln} src={icon} alt='' width='50px' height='50px'/>
+        <img className={`HellDunkelButton ${kontext.thema === 'hell' ? 'hell' : 'dunkel'}`} onClick={modusWechseln} src={icon} alt='' width='50px' height='50px'/>
     )
 }
 
