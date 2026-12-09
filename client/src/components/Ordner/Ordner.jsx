@@ -21,10 +21,10 @@ function Ordner(props) {
         e.stopPropagation();
         props.setMenu(null)
         if (e.ctrlKey || e.metaKey) {
-            props.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.args.id]))
+            context.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.args.id]))
         } else {
-            props.setObjekteAusgewahlt(new Set())
-            props.setObjekteAusgewahlt(new Set([props.args.id]))
+            context.setObjekteAusgewahlt(new Set())
+            context.setObjekteAusgewahlt(new Set([props.args.id]))
         }
     }
 
@@ -44,7 +44,7 @@ function Ordner(props) {
                 <div className='AuswahlenCheckboxVerpackung'>
                     {(istAktiv ||
                         context.objekteAusgewahlt.size > 0 ||
-                        context.objekteAusgewahlt.size > 0) && <AuswahlenCheckbox id={props.args.id} typ='Objekt' setObjekteAusgewahlt={props.setObjekteAusgewahlt}/>}
+                        context.objekteAusgewahlt.size > 0) && <AuswahlenCheckbox id={props.args.id} typ='Objekt'/>}
                 </div>
                 <div className="ordnerIconVerpackung">
                     <img className='ordnerIcon' src={icon} alt='' width='20px' height='20px'/>
@@ -53,7 +53,7 @@ function Ordner(props) {
                 <div className="favoritenButtonVerpackung">
                     {(istAktiv ||
                         context.objekteAusgewahlt.size > 0 ||
-                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} setFavoriteObjekte={context.setFavoriteObjekte}/>}
+                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id}/>}
                 </div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>

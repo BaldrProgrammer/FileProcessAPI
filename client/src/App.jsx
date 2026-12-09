@@ -140,7 +140,6 @@ function App() {
                                 }}
                                 args={ordner}
                                 setAktuellPfad={setAktuellPfad}
-                                setObjekteAusgewahlt={setObjekteAusgewahlt}
                                 handleContextMenu={handleContextMenu}
                                 setMenu={setMenu}
                             />
@@ -156,7 +155,6 @@ function App() {
                                     }
                                 }}
                                 args={datei}
-                                setObjekteAusgewahlt={setObjekteAusgewahlt}
                                 handleContextMenu={handleContextMenu}
                                 setMenu={setMenu}
                             />
