@@ -24,7 +24,7 @@ function OrdnerDateiKontextMenu(props) {
             <HerunterladenPunkt/>
             <hr/>
             <TeilenPunkt/>
-            <FavoritenPunkt id={props.id}/>
+            <FavoritenPunkt kontext={context}/>
             <hr/>
             <UmbenennenPunkt/>
             <KopierenPunkt/>

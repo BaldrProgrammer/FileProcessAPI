@@ -10,6 +10,7 @@ import einfugenIcon from '../../assets/punktIcon/punktIconEinfugen.png'
 import ausschneidenIcon from '../../assets/punktIcon/punktIconAusschneiden.png'
 import eigenschaftenIcon from '../../assets/punktIcon/punktIconEigenschaften.png'
 import loschenIcon from '../../assets/punktIcon/punktIconLoschen.png'
+import favoriteEintragen from "../../allgemeineFunktionen/favoriteEintragen.js";
 
 const BUTTONS_UND_ICONS = {
     Herunterladen: herunterladenIcon,
@@ -55,15 +56,13 @@ function TeilenPunkt() {
     )
 }
 
-function FavoritenPunkt() {
-    function favoriten(kontext) {
-        const Typ = kontext.menu.id.split('__')[0]
-        const Id = Number(kontext.menu.id.split('__')[1])
-
-    }
+function FavoritenPunkt({ kontext, id }) {
+    console.log(kontext.menu)
+    const Typ = kontext.menu.id.split('__')[0]
+    const Id = Number(kontext.menu.id.split('__')[1])
 
     return (
-        <KontextMenuPunkt text='Favoriten' onClick={favoriten}/>
+        <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext, Typ, Id)}}/>
     )
 }
 
