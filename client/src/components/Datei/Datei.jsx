@@ -98,7 +98,7 @@ function Datei(props) {
                 <div className="favoritenButtonVerpackung">
                     {(istAktiv ||
                         context.objekteAusgewahlt.size > 0 ||
-                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} typ='Datei' setFavoriteDateien={props.setFavoriteDateien}/>}
+                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} setFavoriteObjekte={context.setFavoriteObjekte}/>}
                 </div>
                 <div className='dateiAnderung'>{props.args.letztAnderung}</div>
                 <div className='dateiGrosse'>{props.args.grosse % 1 === 0 ? props.args.grosse : props.args.grosse.toFixed(1)}{MfI}</div>

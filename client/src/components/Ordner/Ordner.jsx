@@ -53,7 +53,7 @@ function Ordner(props) {
                 <div className="favoritenButtonVerpackung">
                     {(istAktiv ||
                         context.objekteAusgewahlt.size > 0 ||
-                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} typ='Ordner' setFavoriteOrdnern={props.setFavoriteOrdnern}/>}
+                        context.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} setFavoriteObjekte={context.setFavoriteObjekte}/>}
                 </div>
                 <div className='ordnerAnderung'>{props.args.letztAnderung}</div>
                 <div className='ordnerGrosse'>--</div>

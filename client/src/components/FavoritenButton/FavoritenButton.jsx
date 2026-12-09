@@ -8,9 +8,7 @@ function FavoritenButton(props) {
 
     return (
         <div className='FavoritenButtonVerpackung'>
-            <button className={`FavoritenButton ${props.typ === 'Ordner' ?
-                (context.favoriteOrdnern.has(props.id) ? 'inFavoriten' : 'nichtFavoriten') :
-                (context.favoriteDateien.has(props.id) ? 'inFavoriten' : 'nichtFavoriten')}`}
+            <button className={`FavoritenButton ${context.favoriteObjekte.has(props.id) ? 'inFavoriten' : 'nichtFavoriten'}`}
                     onClick={(e) => {
                         e.stopPropagation()
                         FavoriteEintragen(context, props.typ, props.id)}
