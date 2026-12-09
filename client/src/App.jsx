@@ -114,7 +114,7 @@ function App() {
                     </div>
                     <div className="sortTeil">
                         <div className="AuswahlenAlleVerpackung">
-                            <AuswahlenCheckbox typ='Haupt' id={dateiListe[0]['id']}/>
+                            <AuswahlenCheckbox typ='Haupt' id=''/>
                         </div>
                         {objekteAusgewahlt.size === 0 ?
                             <div className="sortButtons">
