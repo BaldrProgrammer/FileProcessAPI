@@ -59,21 +59,7 @@ function FavoritenPunkt() {
     function favoriten(kontext) {
         const Typ = kontext.menu.id.split('__')[0]
         const Id = Number(kontext.menu.id.split('__')[1])
-        if (Typ === 'Ordner') {
-            if (!kontext.favoriteOrdnern.has(Id)) {
-                kontext.setFavoriteOrdnern(new Set([...kontext.favoriteOrdnern, Id]))
-            } else {
-                kontext.favoriteOrdnern.delete(Id)
-                kontext.setFavoriteOrdnern(new Set([...kontext.favoriteOrdnern]))
-            }
-        } else if (Typ === 'Datei') {
-            if (!kontext.favoriteDateien.has(Id)) {
-                kontext.setFavoriteDateien(new Set([...kontext.favoriteDateien, Id]))
-            } else {
-                kontext.favoriteDateien.delete(Id)
-                kontext.setFavoriteDateien(new Set([...kontext.favoriteDateien]))
-            }
-        }
+
     }
 
     return (
