@@ -25,10 +25,10 @@ function AuswahlenCheckbox(props) {
 
         } else if (props.typ === 'Objekt') {
             if (!context.objekteAusgewahlt.has(props.id)) {
-                props.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.id]))
+                context.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt, props.id]))
             } else {
                 context.objekteAusgewahlt.delete(props.id)
-                props.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt]))
+                context.setObjekteAusgewahlt(new Set([...context.objekteAusgewahlt]))
             }
         }
     }
