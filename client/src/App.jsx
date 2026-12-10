@@ -4,13 +4,14 @@ import Suchenfeld from "./components/Suchenfeld/Suchenfeld.jsx";
 import HellDunkelButton from "./components/HellDunkelButton/HellDunkelButton.jsx";
 import WegButton from "./components/WegButton/WegButton.jsx";
 import SortButton from "./components/SortButton/SortButton.jsx";
+import AuswahlenCheckbox from "./components/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
+import AuswahlenButton from "./components/AuswahlenButton/AuswahlenButton.jsx";
 import Ordner from "./components/Ordner/Ordner.jsx";
 import Datei from "./components/Datei/Datei.jsx";
 import SeitenButton from "./components/SeitenButton/SeitenButton.jsx";
 import {HauptContext} from "./context/HauptContext.js";
 import {useState, useEffect, useRef} from 'react';
 import './App.css'
-import AuswahlenCheckbox from "./components/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
 
 
 function App() {
@@ -123,7 +124,7 @@ function App() {
                                 <SortButton text='Größe'/>
                             </div> :
                             <div className="auswahlenButtons">
-
+                                <AuswahlenButton/>
                             </div>
                         }
                     </div>
