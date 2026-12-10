@@ -124,6 +124,7 @@ function App() {
                                 <SortButton text='Größe'/>
                             </div> :
                             <div className="AuswahlenButtons" onClick={(e) => {e.stopPropagation()}}>
+                                <p>{objekteAusgewahlt.size} Objekt{objekteAusgewahlt.size === 1 ? '' : 'e'} ausgewählt</p>
                                 <AuswahlenButton typ='herunterladen'/>
                                 <AuswahlenButton/>
                                 <AuswahlenButton/>
