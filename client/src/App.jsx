@@ -123,7 +123,7 @@ function App() {
                                 <SortButton text='Änderung'/>
                                 <SortButton text='Größe'/>
                             </div> :
-                            <div className="auswahlenButtons">
+                            <div className="AuswahlenButtons">
                                 <AuswahlenButton/>
                                 <AuswahlenButton/>
                                 <AuswahlenButton/>
