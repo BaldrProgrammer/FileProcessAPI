@@ -125,6 +125,12 @@ function App() {
                             </div> :
                             <div className="auswahlenButtons">
                                 <AuswahlenButton/>
+                                <AuswahlenButton/>
+                                <AuswahlenButton/>
+                                <AuswahlenButton/>
+                                <AuswahlenButton/>
+                                <AuswahlenButton/>
+                                <AuswahlenButton/>
                             </div>
                         }
                     </div>
