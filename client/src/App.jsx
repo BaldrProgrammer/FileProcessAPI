@@ -124,7 +124,7 @@ function App() {
                                 <SortButton text='Größe'/>
                             </div> :
                             <div className="AuswahlenButtons">
-                                <AuswahlenButton/>
+                                <AuswahlenButton typ='herunterladen'/>
                                 <AuswahlenButton/>
                                 <AuswahlenButton/>
                                 <AuswahlenButton/>
