@@ -82,7 +82,7 @@
 .AuswahlenButtons {
     max-width: 1550px;
     height: 49px;
-    padding: 0 15px;
+    padding: 0 10px;
     border-radius: 15px 15px 0 0;
     background-color: rgb(240, 240, 240);
 }
