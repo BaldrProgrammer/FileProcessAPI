@@ -80,10 +80,13 @@
 }
 
 .AuswahlenButtons {
+    display: flex;
+    align-items: center;
     max-width: 1550px;
-    height: 49px;
-    padding: 0 10px;
-    border-radius: 15px 15px 0 0;
+    margin-top: 10px;
+    height: 30px;
+    padding: 0 5px;
+    border-radius: 15px;
     background-color: rgb(240, 240, 240);
 }
 

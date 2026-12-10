@@ -123,7 +123,7 @@ function App() {
                                 <SortButton text='Änderung'/>
                                 <SortButton text='Größe'/>
                             </div> :
-                            <div className="AuswahlenButtons">
+                            <div className="AuswahlenButtons" onClick={(e) => {e.stopPropagation()}}>
                                 <AuswahlenButton typ='herunterladen'/>
                                 <AuswahlenButton/>
                                 <AuswahlenButton/>
