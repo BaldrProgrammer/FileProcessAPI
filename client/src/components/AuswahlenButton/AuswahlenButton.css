@@ -1,4 +1,5 @@
 .AuswahlenButton {
+    position: relative;
     margin: 12px 3px;
     padding: 10px;
     width: 25px; height: 25px;
@@ -10,6 +11,17 @@
     background-repeat: no-repeat;
 }
 
+.AuswahlenButton::after {
+    content: attr(title);
+    position: absolute;
+    left: 0; top: 1em;
+    opacity: 0;
+}
+
 .AuswahlenButton:hover {
     background-color: rgb(225, 225, 225);
+}
+
+.AuswahlenButton:hover::after {
+    opacity: 1;
 }

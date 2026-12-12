@@ -15,7 +15,7 @@ const TYPEN_UND_ICONS = {
 
 function AuswahlenButton(props) {
     return (
-        <button className='AuswahlenButton' style={{ backgroundImage: `url(${TYPEN_UND_ICONS[props.typ]})` }}/>
+        <button className='AuswahlenButton' title={props.typ} style={{ backgroundImage: `url(${TYPEN_UND_ICONS[props.typ]})`}}/>
     )
 }
 
