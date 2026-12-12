@@ -12,9 +12,13 @@
 }
 
 .AuswahlenButton::after {
-    content: attr(title);
+    color: white;
+    content: attr(data-title);
     position: absolute;
-    left: 0; top: 1em;
+    background: rgb(55, 55, 55);
+    padding: 5px 7px;
+    border-radius: 5px;
+    left: 0; top: 2.5em;
     opacity: 0;
 }
 
