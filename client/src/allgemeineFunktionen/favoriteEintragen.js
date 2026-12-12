@@ -1,5 +1,7 @@
 function FavoriteEintragen(props) {
     const Ids = props.ids ? props.ids : [props.kontext.menu.id]
+    console.log(Ids)
+    return
 
     for (const Id of Ids){
         if (!props.kontext.favoriteObjekte.has(Id)) {
