@@ -128,6 +128,7 @@ function App() {
                                 <AuswahlenButton typ='herunterladen'/>
                                 <AuswahlenButton typ='teilen'/>
                                 <AuswahlenButton typ='link'/>
+                                <AuswahlenButton typ='favoriten'/>
                                 <AuswahlenButton typ='kopieren'/>
                                 <AuswahlenButton typ='loschen'/>
                             </div>
