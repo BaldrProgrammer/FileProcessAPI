@@ -20,3 +20,5 @@ function SeitenLeiste() {
         </aside>
     )
 }
+
+export default SeitenLeiste

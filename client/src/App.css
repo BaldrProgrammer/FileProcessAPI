@@ -10,25 +10,6 @@
     height: 966px;
 }
 
-.seitenLeiste {
-    width: 288px;
-    background: rgb(240, 240, 240);
-}
-
-.seitenButtonsTeil {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0;
-    align-content: flex-start;
-    height: 716px;
-    width: 288px;
-}
-
-.speicherTeil {
-    height: 150px;
-    width: 288px;
-}
-
 .HauptVerpackung {
     width: 1632px;
 }

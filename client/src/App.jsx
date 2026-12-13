@@ -1,3 +1,5 @@
+import SeitenLeiste from "./components/GrosseTeileKomponente/SeitenLeiste/SeitenLeiste.jsx";
+
 import OrdnerDateiKontextMenu from "./components/KleineKomponente/OrdnerDateiKontextMenu/OrdnerDateiKontextMenu.jsx";
 import Suchenfeld from "./components/KleineKomponente/Suchenfeld/Suchenfeld.jsx";
 import HellDunkelButton from "./components/KleineKomponente/HellDunkelButton/HellDunkelButton.jsx";
@@ -79,7 +81,7 @@ function App() {
                 {menu && (
                     <OrdnerDateiKontextMenu setMenu={setMenu}/>
                 )}
-
+                <SeitenLeiste/>
                 <main className='HauptVerpackung'>
                     <div className='oberTeil'>
                         <Suchenfeld/>
