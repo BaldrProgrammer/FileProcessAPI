@@ -1,4 +1,5 @@
 import SeitenLeiste from "./components/GrosseTeileKomponente/SeitenLeiste/SeitenLeiste.jsx";
+import HauptVerpackung from "./components/GrosseTeileKomponente/HauptVerpackung/HauptVerpackung.jsx";
 
 import OrdnerDateiKontextMenu from "./components/KleineKomponente/OrdnerDateiKontextMenu/OrdnerDateiKontextMenu.jsx";
 import {HauptContext} from "./context/HauptContext.js";
@@ -28,14 +29,6 @@ function App() {
         {id: 'Datei__4', name: 'text.txt', dateiPfad: '/text.txt', letztAnderung: '13.11.26 00:08', grosse: 154},
     ])
 
-    function handleContextMenu(e, props) {
-        e.preventDefault();
-        if (menu === null) {
-            console.log()
-            setMenu({x: e.clientX, y: e.clientY, id: props.id});
-        }
-    }
-
     function appOnClick() {
         setObjekteAusgewahlt(new Set())
         setMenu(null);
@@ -64,14 +57,14 @@ function App() {
     return (
         <HauptContext.Provider value={{
             aktuellPfad, thema, menu, objekteAusgewahlt, favoriteObjekte, ordnerListe, dateiListe,
-            setAktuellPfad, setThema, setObjekteAusgewahlt, setFavoriteObjekte
+            setAktuellPfad, setThema, setMenu, setObjekteAusgewahlt, setFavoriteObjekte
         }}>
             <div className='app' onClick={appOnClick} onContextMenu={appOnRightClick}>
                 {menu && (
                     <OrdnerDateiKontextMenu setMenu={setMenu}/>
                 )}
                 <SeitenLeiste/>
-
+                <HauptVerpackung/>
             </div>
         </HauptContext.Provider>
     )

@@ -15,12 +15,20 @@ function HauptVerpackung() {
     const ordnerRef = useRef(new Map())
     const dateiRef = useRef(new Map())
 
+    function handleContextMenu(e, props) {
+        e.preventDefault();
+        if (kontext.menu === null) {
+            console.log(kontext)
+            kontext.setMenu({x: e.clientX, y: e.clientY, id: props.id});
+        }
+    }
+
     return (
         <main className='HauptVerpackung'>
             <div className='oberTeil'>
                 <Suchenfeld/>
                 <div className='oberButtonsTeil'>
-                    <HellDunkelButton setThema={setThema}/>
+                    <HellDunkelButton setThema={kontext.setThema}/>
                 </div>
             </div>
             <div className='wegTeil'>
@@ -29,7 +37,7 @@ function HauptVerpackung() {
                     {kontext.aktuellPfad.split('/').toSpliced(0, 1).map((ordnerName, index) =>
                         <WegButton text={ordnerName}
                                    ordnerPfad={kontext.aktuellPfad.split('/').toSpliced(0, 1).slice(0, index + 1)}
-                                   idid={index} setAktuellPfad={setAktuellPfad} key={index}/>
+                                   idid={index} setAktuellPfad={kontext.setAktuellPfad} key={index}/>
                     )}
                     <WegButton text="⏵" welscheSeitePfeil=" RechterPfeil"/>
                 </div>
@@ -67,9 +75,9 @@ function HauptVerpackung() {
                             }
                         }}
                         args={ordner}
-                        setAktuellPfad={setAktuellPfad}
+                        setAktuellPfad={kontext.setAktuellPfad}
                         handleContextMenu={handleContextMenu}
-                        setMenu={setMenu}
+                        setMenu={kontext.setMenu}
                     />
                 )}
                 {kontext.dateiListe.map(datei =>
@@ -84,10 +92,12 @@ function HauptVerpackung() {
                         }}
                         args={datei}
                         handleContextMenu={handleContextMenu}
-                        setMenu={setMenu}
+                        setMenu={kontext.setMenu}
                     />
                 )}
             </div>
         </main>
     )
 }
+
+export default HauptVerpackung
