@@ -1,5 +1,4 @@
 import OrdnerDateiKontextMenu from "./components/KleineKomponente/OrdnerDateiKontextMenu/OrdnerDateiKontextMenu.jsx";
-import Logo from './components/KleineKomponente/Logo/Logo.jsx'
 import Suchenfeld from "./components/KleineKomponente/Suchenfeld/Suchenfeld.jsx";
 import HellDunkelButton from "./components/KleineKomponente/HellDunkelButton/HellDunkelButton.jsx";
 import WegButton from "./components/KleineKomponente/WegButton/WegButton.jsx";
@@ -8,7 +7,6 @@ import AuswahlenCheckbox from "./components/KleineKomponente/AuswahlenCheckbox/A
 import AuswahlenButton from "./components/KleineKomponente/AuswahlenButton/AuswahlenButton.jsx";
 import Ordner from "./components/KleineKomponente/Ordner/Ordner.jsx";
 import Datei from "./components/KleineKomponente/Datei/Datei.jsx";
-import SeitenButton from "./components/KleineKomponente/SeitenButton/SeitenButton.jsx";
 import {HauptContext} from "./context/HauptContext.js";
 import {useState, useEffect, useRef} from 'react';
 import './App.css'
@@ -81,20 +79,7 @@ function App() {
                 {menu && (
                     <OrdnerDateiKontextMenu setMenu={setMenu}/>
                 )}
-                <aside className='seitenLeiste'>
-                    <Logo/>
-                    <div className="seitenButtonsTeil">
-                        <SeitenButton text="Neu" istNeuButton={true}/>
-                        <SeitenButton text="Favoriten"/>
-                        <SeitenButton text="Kürzlich"/>
-                        <SeitenButton text="Geteilt"/>
-                        <SeitenButton text="Freunden"/>
-                        <SeitenButton text="Papierkorb"/>
-                    </div>
-                    <div className="speicherTeil">
 
-                    </div>
-                </aside>
                 <main className='HauptVerpackung'>
                     <div className='oberTeil'>
                         <Suchenfeld/>
