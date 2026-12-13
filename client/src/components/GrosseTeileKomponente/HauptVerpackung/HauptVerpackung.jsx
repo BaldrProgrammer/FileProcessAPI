@@ -1,7 +1,6 @@
 import {useContext, useRef} from "react";
 import {HauptContext} from "../../../context/HauptContext.js";
-import Suchenfeld from "../../../components/KleineKomponente/Suchenfeld/Suchenfeld.jsx";
-import HellDunkelButton from "../../../components/KleineKomponente/HellDunkelButton/HellDunkelButton.jsx";
+import OberTeil from "./OberTeil/OberTeil.jsx";
 import WegButton from "../../../components/KleineKomponente/WegButton/WegButton.jsx";
 import SortButton from "../../../components/KleineKomponente/SortButton/SortButton.jsx";
 import AuswahlenCheckbox from "../../../components/KleineKomponente/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
@@ -25,12 +24,7 @@ function HauptVerpackung() {
 
     return (
         <main className='HauptVerpackung'>
-            <div className='oberTeil'>
-                <Suchenfeld/>
-                <div className='oberButtonsTeil'>
-                    <HellDunkelButton setThema={kontext.setThema}/>
-                </div>
-            </div>
+            <OberTeil kontext={kontext}/>
             <div className='wegTeil'>
                 <div className='wegDiv'>
                     <WegButton text="⏴" welscheSeitePfeil=" LinkerPfeil"/>

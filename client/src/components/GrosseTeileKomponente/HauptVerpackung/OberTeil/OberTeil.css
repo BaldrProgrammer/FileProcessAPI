@@ -1,0 +1,14 @@
+.oberTeil {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    height: 100px;
+    width: 1632px;
+}
+
+.oberButtonsTeil {
+    display: flex;
+    justify-content: flex-end;
+    width: 500px;
+    height: 100px;
+}
