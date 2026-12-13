@@ -33,17 +33,20 @@ function Datei(props) {
     const [istAktiv, setIstAktiv] = useState(false)
 
     let MfI = 'B'
-    if (props.args.grosse >= 1000) {
+    let grosse = props.args.grosse
+    console.log(props.args.grosse)
+    console.log(MfI)
+    if (grosse >= 1000) {
         MfI = 'KB'
-        props.args.grosse /= 1000
+        grosse /= 1000
     }
-    if (props.args.grosse >= 1000) {
+    if (grosse >= 1000) {
         MfI = 'MB'
-        props.args.grosse /= 1000
+        grosse /= 1000
     }
-    if (props.args.grosse >= 1000) {
+    if (grosse >= 1000) {
         MfI = 'GB'
-        props.args.grosse /= 1000
+        grosse /= 1000
     }
 
     let icon
@@ -101,7 +104,7 @@ function Datei(props) {
                         kontext.objekteAusgewahlt.size > 0) && <FavoritenButton id={props.args.id} setFavoriteObjekte={kontext.setFavoriteObjekte}/>}
                 </div>
                 <div className='dateiAnderung'>{props.args.letztAnderung}</div>
-                <div className='dateiGrosse'>{props.args.grosse % 1 === 0 ? props.args.grosse : props.args.grosse.toFixed(1)}{MfI}</div>
+                <div className='dateiGrosse'>{grosse % 1 === 0 ? grosse : grosse.toFixed(1)}{MfI}</div>
             </div>
         </div>
     )
