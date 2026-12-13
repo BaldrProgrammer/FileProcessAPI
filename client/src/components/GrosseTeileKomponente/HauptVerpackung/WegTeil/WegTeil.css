@@ -1,0 +1,11 @@
+.wegTeil {
+    height: 60px;
+    width: 1632px;
+}
+
+.wegDiv {
+    display: flex;
+    height: 35px;
+    width: 1632px;
+    background: rgb(225, 225, 225);
+}

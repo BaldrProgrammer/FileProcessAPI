@@ -1,7 +1,7 @@
 import {useContext, useRef} from "react";
 import {HauptContext} from "../../../context/HauptContext.js";
 import OberTeil from "./OberTeil/OberTeil.jsx";
-import WegButton from "../../../components/KleineKomponente/WegButton/WegButton.jsx";
+import WegTeil from "./WegTeil/WegTeil.jsx";
 import SortButton from "../../../components/KleineKomponente/SortButton/SortButton.jsx";
 import AuswahlenCheckbox from "../../../components/KleineKomponente/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
 import AuswahlenButton from "../../../components/KleineKomponente/AuswahlenButton/AuswahlenButton.jsx";
@@ -25,17 +25,7 @@ function HauptVerpackung() {
     return (
         <main className='HauptVerpackung'>
             <OberTeil kontext={kontext}/>
-            <div className='wegTeil'>
-                <div className='wegDiv'>
-                    <WegButton text="⏴" welscheSeitePfeil=" LinkerPfeil"/>
-                    {kontext.aktuellPfad.split('/').toSpliced(0, 1).map((ordnerName, index) =>
-                        <WegButton text={ordnerName}
-                                   ordnerPfad={kontext.aktuellPfad.split('/').toSpliced(0, 1).slice(0, index + 1)}
-                                   idid={index} setAktuellPfad={kontext.setAktuellPfad} key={index}/>
-                    )}
-                    <WegButton text="⏵" welscheSeitePfeil=" RechterPfeil"/>
-                </div>
-            </div>
+            <WegTeil kontext={kontext}/>
             <div className="sortTeil">
                 <div className="AuswahlenAlleVerpackung">
                     <AuswahlenCheckbox typ='Haupt' id=''/>
