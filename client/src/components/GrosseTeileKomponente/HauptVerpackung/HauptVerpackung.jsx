@@ -2,9 +2,7 @@ import {useContext, useRef} from "react";
 import {HauptContext} from "../../../context/HauptContext.js";
 import OberTeil from "./OberTeil/OberTeil.jsx";
 import WegTeil from "./WegTeil/WegTeil.jsx";
-import SortButton from "../../../components/KleineKomponente/SortButton/SortButton.jsx";
-import AuswahlenCheckbox from "../../../components/KleineKomponente/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
-import AuswahlenButton from "../../../components/KleineKomponente/AuswahlenButton/AuswahlenButton.jsx";
+import SortTeil from "./SortTeil/SortTeil.jsx";
 import Ordner from "../../../components/KleineKomponente/Ordner/Ordner.jsx";
 import Datei from "../../../components/KleineKomponente/Datei/Datei.jsx";
 import './HauptVerpackung.css'
@@ -26,27 +24,7 @@ function HauptVerpackung() {
         <main className='HauptVerpackung'>
             <OberTeil kontext={kontext}/>
             <WegTeil kontext={kontext}/>
-            <div className="sortTeil">
-                <div className="AuswahlenAlleVerpackung">
-                    <AuswahlenCheckbox typ='Haupt' id=''/>
-                </div>
-                {kontext.objekteAusgewahlt.size === 0 ?
-                    <div className="sortButtons">
-                        <SortButton text='Name'/>
-                        <SortButton text='Änderung'/>
-                        <SortButton text='Größe'/>
-                    </div> :
-                    <div className="AuswahlenButtons" onClick={(e) => {e.stopPropagation()}}>
-                        <p>{kontext.objekteAusgewahlt.size} Objekt{kontext.objekteAusgewahlt.size === 1 ? '' : 'e'} ausgewählt</p>
-                        <AuswahlenButton typ='herunterladen'/>
-                        <AuswahlenButton typ='teilen'/>
-                        <AuswahlenButton typ='link'/>
-                        <AuswahlenButton typ='favoriten'/>
-                        <AuswahlenButton typ='kopieren'/>
-                        <AuswahlenButton typ='loschen'/>
-                    </div>
-                }
-            </div>
+            <SortTeil kontext={kontext}/>
             <div className="dateiTeil">
                 {kontext.ordnerListe.map(ordner =>
                     <Ordner
