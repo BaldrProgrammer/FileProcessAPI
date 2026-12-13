@@ -1,5 +1,5 @@
 import {useContext} from "react";
-import {HauptContext} from "../../context/HauptContext.js";
+import {HauptContext} from "../../../context/HauptContext.js";
 import './AuswahlenCheckbox.css'
 
 function AuswahlenCheckbox(props) {

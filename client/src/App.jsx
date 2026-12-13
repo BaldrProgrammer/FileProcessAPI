@@ -1,14 +1,14 @@
-import OrdnerDateiKontextMenu from "./components/OrdnerDateiKontextMenu/OrdnerDateiKontextMenu.jsx";
-import Logo from './components/Logo/Logo.jsx'
-import Suchenfeld from "./components/Suchenfeld/Suchenfeld.jsx";
-import HellDunkelButton from "./components/HellDunkelButton/HellDunkelButton.jsx";
-import WegButton from "./components/WegButton/WegButton.jsx";
-import SortButton from "./components/SortButton/SortButton.jsx";
-import AuswahlenCheckbox from "./components/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
-import AuswahlenButton from "./components/AuswahlenButton/AuswahlenButton.jsx";
-import Ordner from "./components/Ordner/Ordner.jsx";
-import Datei from "./components/Datei/Datei.jsx";
-import SeitenButton from "./components/SeitenButton/SeitenButton.jsx";
+import OrdnerDateiKontextMenu from "./components/KleineKomponente/OrdnerDateiKontextMenu/OrdnerDateiKontextMenu.jsx";
+import Logo from './components/KleineKomponente/Logo/Logo.jsx'
+import Suchenfeld from "./components/KleineKomponente/Suchenfeld/Suchenfeld.jsx";
+import HellDunkelButton from "./components/KleineKomponente/HellDunkelButton/HellDunkelButton.jsx";
+import WegButton from "./components/KleineKomponente/WegButton/WegButton.jsx";
+import SortButton from "./components/KleineKomponente/SortButton/SortButton.jsx";
+import AuswahlenCheckbox from "./components/KleineKomponente/AuswahlenCheckbox/AuswahlenCheckbox.jsx";
+import AuswahlenButton from "./components/KleineKomponente/AuswahlenButton/AuswahlenButton.jsx";
+import Ordner from "./components/KleineKomponente/Ordner/Ordner.jsx";
+import Datei from "./components/KleineKomponente/Datei/Datei.jsx";
+import SeitenButton from "./components/KleineKomponente/SeitenButton/SeitenButton.jsx";
 import {HauptContext} from "./context/HauptContext.js";
 import {useState, useEffect, useRef} from 'react';
 import './App.css'

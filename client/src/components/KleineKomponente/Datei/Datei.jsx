@@ -1,10 +1,10 @@
 import {useContext, useState} from "react";
-import {HauptContext} from "../../context/HauptContext.js";
+import {HauptContext} from "../../../context/HauptContext.js";
 import './Datei.css'
-import abbildungIcon from '../../assets/dateiIcon/dateiIconBild.png'
-import audioIcon from '../../assets/dateiIcon/dateiIconAudio.png'
-import videoIcon from '../../assets/dateiIcon/dateiIconVideo.png'
-import textIcon from '../../assets/dateiIcon/dateiIconText.png'
+import abbildungIcon from '../../../assets/dateiIcon/dateiIconBild.png'
+import audioIcon from '../../../assets/dateiIcon/dateiIconAudio.png'
+import videoIcon from '../../../assets/dateiIcon/dateiIconVideo.png'
+import textIcon from '../../../assets/dateiIcon/dateiIconText.png'
 import AuswahlenCheckbox from "../AuswahlenCheckbox/AuswahlenCheckbox.jsx";
 import FavoritenButton from "../FavoritenButton/FavoritenButton.jsx";
 

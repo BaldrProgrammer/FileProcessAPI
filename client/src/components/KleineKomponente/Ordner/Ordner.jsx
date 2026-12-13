@@ -1,9 +1,9 @@
 import {useContext, useState} from "react";
-import {HauptContext} from "../../context/HauptContext.js";
+import {HauptContext} from "../../../context/HauptContext.js";
 import AuswahlenCheckbox from '../AuswahlenCheckbox/AuswahlenCheckbox.jsx'
 import FavoritenButton from '../FavoritenButton/FavoritenButton.jsx'
 import './Ordner.css'
-import icon from '../../assets/dateiIcon/ordnerIcon.png'
+import icon from '../../../assets/dateiIcon/ordnerIcon.png'
 
 function Ordner(props) {
     const kontext = useContext(HauptContext)

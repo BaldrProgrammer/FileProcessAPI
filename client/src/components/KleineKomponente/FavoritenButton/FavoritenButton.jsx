@@ -1,6 +1,6 @@
 import {useContext} from "react";
-import {HauptContext} from "../../context/HauptContext.js";
-import FavoriteEintragen from '../../allgemeineFunktionen/favoriteEintragen.js'
+import {HauptContext} from "../../../context/HauptContext.js";
+import FavoriteEintragen from '../../../allgemeineFunktionen/favoriteEintragen.js'
 import './FavoritenButton.css'
 
 function FavoritenButton(props) {

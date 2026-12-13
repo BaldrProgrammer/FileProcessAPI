@@ -1,6 +1,6 @@
-import icon from '../../assets/dunkelthema.png'
+import icon from '../../../assets/dunkelthema.png'
 import {useContext} from "react";
-import {HauptContext} from "../../context/HauptContext.js";
+import {HauptContext} from "../../../context/HauptContext.js";
 import './HellDunkelButton.css'
 
 function HellDunkelButton({ setThema }) {

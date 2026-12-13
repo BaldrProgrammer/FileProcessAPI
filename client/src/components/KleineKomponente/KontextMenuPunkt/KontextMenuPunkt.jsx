@@ -1,16 +1,16 @@
 import {useContext} from "react";
-import {HauptContext} from "../../context/HauptContext.js";
+import {HauptContext} from "../../../context/HauptContext.js";
 import './KontextMenuPunkt.css'
-import herunterladenIcon from '../../assets/punktIcon/punktIconHerunterladen.png'
-import teilenIcon from '../../assets/punktIcon/punktIconTeilen.png'
-import favoritenIcon from '../../assets/punktIcon/punktIconFavoriten.png'
-import umbenennenIcon from '../../assets/punktIcon/punktIconUmbenennen.png'
-import kopierenIcon from '../../assets/punktIcon/punktIconKopieren.png'
-import einfugenIcon from '../../assets/punktIcon/punktIconEinfugen.png'
-import ausschneidenIcon from '../../assets/punktIcon/punktIconAusschneiden.png'
-import eigenschaftenIcon from '../../assets/punktIcon/punktIconEigenschaften.png'
-import loschenIcon from '../../assets/punktIcon/punktIconLoschen.png'
-import favoriteEintragen from "../../allgemeineFunktionen/favoriteEintragen.js";
+import herunterladenIcon from '../../../assets/punktIcon/punktIconHerunterladen.png'
+import teilenIcon from '../../../assets/punktIcon/punktIconTeilen.png'
+import favoritenIcon from '../../../assets/punktIcon/punktIconFavoriten.png'
+import umbenennenIcon from '../../../assets/punktIcon/punktIconUmbenennen.png'
+import kopierenIcon from '../../../assets/punktIcon/punktIconKopieren.png'
+import einfugenIcon from '../../../assets/punktIcon/punktIconEinfugen.png'
+import ausschneidenIcon from '../../../assets/punktIcon/punktIconAusschneiden.png'
+import eigenschaftenIcon from '../../../assets/punktIcon/punktIconEigenschaften.png'
+import loschenIcon from '../../../assets/punktIcon/punktIconLoschen.png'
+import favoriteEintragen from "../../../allgemeineFunktionen/favoriteEintragen.js";
 
 const BUTTONS_UND_ICONS = {
     Herunterladen: herunterladenIcon,
