@@ -1,0 +1,8 @@
+.objekteTeil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-content: flex-start;
+    height: 756px;
+    width: 1632px;
+}
