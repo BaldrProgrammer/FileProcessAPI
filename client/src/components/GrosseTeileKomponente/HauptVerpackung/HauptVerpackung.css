@@ -1,0 +1,74 @@
+.HauptVerpackung {
+    width: 1632px;
+}
+
+.oberTeil {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    height: 100px;
+    width: 1632px;
+}
+
+.oberButtonsTeil {
+    display: flex;
+    justify-content: flex-end;
+    width: 500px;
+    height: 100px;
+}
+
+.wegTeil {
+    height: 60px;
+    width: 1632px;
+}
+
+.wegDiv {
+    display: flex;
+    height: 35px;
+    width: 1632px;
+    background: rgb(225, 225, 225);
+}
+
+.sortTeil {
+    position: relative;
+    display: flex;
+    margin: 0;
+    height: 50px;
+    width: 1632px;
+    border-bottom: 1px solid rgb(185, 185, 185);
+}
+
+.AuswahlenAlleVerpackung {
+    width: 66px;
+    height: 50px;
+}
+
+.sortButtons {
+    width: 1550px;
+    height: 50px;
+}
+
+.AuswahlenButtons {
+    display: flex;
+    align-items: center;
+    max-width: 1550px;
+    margin-top: 10px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 15px;
+    background-color: rgb(240, 240, 240);
+}
+
+.AuswahlenButtons p {
+    color: rgb(65, 65, 65);
+    margin-right: 5px;
+}
+
+.dateiTeil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-content: flex-start;
+    height: 756px;
+    width: 1632px;
+}
