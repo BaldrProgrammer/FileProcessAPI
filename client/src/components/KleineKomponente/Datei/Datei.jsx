@@ -34,8 +34,6 @@ function Datei(props) {
 
     let MfI = 'B'
     let grosse = props.args.grosse
-    console.log(props.args.grosse)
-    console.log(MfI)
     if (grosse >= 1000) {
         MfI = 'KB'
         grosse /= 1000

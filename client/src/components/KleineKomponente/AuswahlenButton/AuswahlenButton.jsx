@@ -28,7 +28,7 @@ function AuswahlenButton(props) {
 
     return (
         <button className='AuswahlenButton'
-                onClick={ () => {TYPEN_UND_FUNKTIONEN[props.typ]({ kontext: kontext, ids: kontext.objekteAusgewahlt })} }
+                onClick={ () => {TYPEN_UND_FUNKTIONEN[props.typ]({ kontext: kontext, ids: kontext.objekteAusgewahlt, typ: 'AuswahlenButton' })} }
                 data-title={props.typ} style={{ backgroundImage: `url(${TYPEN_UND_ICONS[props.typ]})`}}/>
     )
 }
