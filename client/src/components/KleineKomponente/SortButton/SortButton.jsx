@@ -7,7 +7,8 @@ function SortButton(props) {
         } else if (parameter === 'Änderung') {
             console.log('Änderung')
         } else if (parameter === 'Größe') {
-            console.log('Größe')
+            const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => {return a.grosse - b.grosse})
+            props.kontext.setDateiListe(neuDateiListe)
         }
     }
 
