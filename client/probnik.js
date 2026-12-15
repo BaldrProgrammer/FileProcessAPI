@@ -5,4 +5,4 @@ var items = [
     { name: "The", value: -12 },
     { name: "Zeros", value: 37 },
 ];
-console.log(items.toSorted((a, b) => { return a.value - b.value}))
+console.log(items.toSorted((a, b) => { return a.name.localeCompare(b.name)}))

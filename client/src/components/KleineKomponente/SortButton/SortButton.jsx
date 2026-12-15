@@ -3,7 +3,10 @@ import './SortButton.css'
 function SortButton(props) {
     function sortButton(parameter) {
         if (parameter === 'Name') {
-            console.log('Name')
+            const neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => a.name.localeCompare(b.name))
+            const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => a.name.localeCompare(b.name))
+            props.kontext.setOrdnerListe(neuOrdnerListe)
+            props.kontext.setDateiListe(neuDateiListe)
         } else if (parameter === 'Änderung') {
             console.log('Änderung')
         } else if (parameter === 'Größe') {

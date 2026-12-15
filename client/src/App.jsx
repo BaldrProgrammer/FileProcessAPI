@@ -16,10 +16,10 @@ function App() {
     const [favoriteObjekte, setFavoriteObjekte] = useState(new Set())
 
     const [ordnerListe, setOrdnerListe] = useState([
-        {id: 'Ordner__1', name: 'Austria', ordnerPfad: '/Austria', letztAnderung: '01.10.26 01:23'},
-        {id: 'Ordner__2', name: 'Czechia', ordnerPfad: '/Czechia', letztAnderung: '28.08.26 14:02'},
-        {id: 'Ordner__3', name: 'Germany', ordnerPfad: '/Germany', letztAnderung: '08.11.26 02:08'},
-        {id: 'Ordner__4', name: 'Hungary', ordnerPfad: '/Hungary', letztAnderung: '09.02.26 19:30'}
+        {id: 'Ordner__1', name: 'Czechia', ordnerPfad: '/Czechia', letztAnderung: '28.08.26 14:02'},
+        {id: 'Ordner__2', name: 'Austria', ordnerPfad: '/Austria', letztAnderung: '01.10.26 01:23'},
+        {id: 'Ordner__3', name: 'Hungary', ordnerPfad: '/Hungary', letztAnderung: '09.02.26 19:30'},
+        {id: 'Ordner__4', name: 'Germany', ordnerPfad: '/Germany', letztAnderung: '08.11.26 02:08'}
     ])
 
     const [dateiListe, setDateiListe] = useState([
