@@ -8,7 +8,15 @@ function SortButton(props) {
             props.kontext.setOrdnerListe(neuOrdnerListe)
             props.kontext.setDateiListe(neuDateiListe)
         } else if (parameter === 'Änderung') {
-            console.log('Änderung')
+            function getIso(letztAnderung) {
+                console.log('20' + letztAnderung.split(' ')[0].split('.').reverse().join('-') + 'T' + letztAnderung.split(' ')[1] + ':00' + 'Z')
+                return '20' + letztAnderung.split(' ')[0].split('.').reverse().join('/') + 'T' + letztAnderung.split(' ')[1] + ':00' + 'Z'
+            }
+
+            const neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => getIso(a.letztAnderung).localeCompare(getIso(b.letztAnderung)))
+            const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => getIso(a.letztAnderung).localeCompare(getIso(b.letztAnderung)))
+            props.kontext.setOrdnerListe(neuOrdnerListe)
+            props.kontext.setDateiListe(neuDateiListe)
         } else if (parameter === 'Größe') {
             const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => {return a.grosse - b.grosse})
             props.kontext.setDateiListe(neuDateiListe)
