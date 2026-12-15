@@ -57,7 +57,7 @@ function App() {
     return (
         <HauptContext.Provider value={{
             aktuellPfad, thema, menu, objekteAusgewahlt, favoriteObjekte, ordnerListe, dateiListe,
-            setAktuellPfad, setThema, setMenu, setObjekteAusgewahlt, setFavoriteObjekte
+            setOrdnerListe, setDateiListe, setAktuellPfad, setThema, setMenu, setObjekteAusgewahlt, setFavoriteObjekte
         }}>
             <div className='app' onClick={appOnClick} onContextMenu={appOnRightClick}>
                 {menu && (

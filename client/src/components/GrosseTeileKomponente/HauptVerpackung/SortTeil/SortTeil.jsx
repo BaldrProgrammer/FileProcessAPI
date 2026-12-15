@@ -11,9 +11,9 @@ function SortTeil({ kontext }) {
             </div>
             {kontext.objekteAusgewahlt.size === 0 ?
                 <div className="sortButtons">
-                    <SortButton text='Name'/>
-                    <SortButton text='Änderung'/>
-                    <SortButton text='Größe'/>
+                    <SortButton kontext={kontext} text='Name'/>
+                    <SortButton kontext={kontext} text='Änderung'/>
+                    <SortButton kontext={kontext} text='Größe'/>
                 </div> :
                 <div className="AuswahlenButtons" onClick={(e) => {e.stopPropagation()}}>
                     <p>{kontext.objekteAusgewahlt.size} Objekt{kontext.objekteAusgewahlt.size === 1 ? '' : 'e'} ausgewählt</p>

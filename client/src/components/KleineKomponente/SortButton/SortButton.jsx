@@ -1,8 +1,14 @@
 import './SortButton.css'
 
 function SortButton(props) {
-    function sortButton(name) {
-        console.log(`jetzt das sortiert nach ${name}`)
+    function sortButton(parameter) {
+        if (parameter === 'Name') {
+            console.log('Name')
+        } else if (parameter === 'Änderung') {
+            console.log('Änderung')
+        } else if (parameter === 'Größe') {
+            console.log('Größe')
+        }
     }
 
     return (
