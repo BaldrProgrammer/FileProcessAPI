@@ -8,7 +8,8 @@ import './App.css'
 
 
 function App() {
-    const [aktuellPfad, setAktuellPfad] = useState("")
+    const [aktuellPfad, setAktuellPfad] = useState('')
+    const [aktuellSort, setAktuellSort] = useState('')
     const [thema, setThema] = useState('hell')
     const [menu, setMenu] = useState(null);
 

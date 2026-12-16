@@ -9,6 +9,12 @@
     cursor: pointer;
 }
 
+.SortButtonIcon {
+    position: relative;
+    top: 2px;
+    left: 10px;
+}
+
 .SortButton:hover, .NameSortButton:hover {
     color: rgb(45, 45, 45);
     background: rgb(245, 245, 245);
