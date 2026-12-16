@@ -22,8 +22,17 @@ function SortButton(props) {
             function getIso(letztAnderung) {
                 return '20' + letztAnderung.split(' ')[0].split('.').reverse().join('/') + 'T' + letztAnderung.split(' ')[1] + ':00' + 'Z'
             }
-            const neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => getIso(a.letztAnderung).localeCompare(getIso(b.letztAnderung)))
-            const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => getIso(a.letztAnderung).localeCompare(getIso(b.letztAnderung)))
+            let neuOrdnerListe
+            let neuDateiListe
+            if (props.kontext.aktuellSort === 'Änderung__Hoch') {
+                neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => getIso(b.letztAnderung).localeCompare(getIso(a.letztAnderung)))
+                neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => getIso(b.letztAnderung).localeCompare(getIso(a.letztAnderung)))
+                props.kontext.setAktuellSort('Änderung__Runter')
+            } else {
+                neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => getIso(a.letztAnderung).localeCompare(getIso(b.letztAnderung)))
+                neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => getIso(a.letztAnderung).localeCompare(getIso(b.letztAnderung)))
+                props.kontext.setAktuellSort('Änderung__Hoch')
+            }
             props.kontext.setOrdnerListe(neuOrdnerListe)
             props.kontext.setDateiListe(neuDateiListe)
         }
