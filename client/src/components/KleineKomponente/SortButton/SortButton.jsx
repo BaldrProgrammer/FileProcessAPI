@@ -4,8 +4,17 @@ import pfeilHoch from '../../../assets/sortButtonIcon/sortPfeilHoch.png'
 function SortButton(props) {
     function sortButton(parameter) {
         if (parameter === 'Name') {
-            const neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => a.name.localeCompare(b.name))
-            const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => a.name.localeCompare(b.name))
+            let neuOrdnerListe
+            let neuDateiListe
+            if (props.kontext.aktuellSort === 'Name__Hoch') {
+                neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => b.name.localeCompare(a.name))
+                neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => b.name.localeCompare(a.name))
+                props.kontext.setAktuellSort('Name__Runter')
+            } else {
+                neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => a.name.localeCompare(b.name))
+                neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => a.name.localeCompare(b.name))
+                props.kontext.setAktuellSort('Name__Hoch')
+            }
             props.kontext.setOrdnerListe(neuOrdnerListe)
             props.kontext.setDateiListe(neuDateiListe)
         }
