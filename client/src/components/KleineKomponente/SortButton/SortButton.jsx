@@ -1,5 +1,6 @@
 import './SortButton.css'
 import pfeilHoch from '../../../assets/sortButtonIcon/sortPfeilHoch.png'
+import pfeilRunter from '../../../assets/sortButtonIcon/sortPfeilRunter.png'
 
 function SortButton(props) {
     function sortButton(parameter) {
@@ -52,7 +53,12 @@ function SortButton(props) {
     return (
         <button className={props.text === 'Name' ? 'NameSortButton' : 'SortButton'} onClick={() => sortButton(props.text)}>
             {props.text}
-            <img className='SortButtonIcon' src={pfeilHoch} alt='' width='15px' height='15px'></img>
+            <img src={
+                props.kontext.aktuellSort.split('__')[0] === props.text ?
+                    (props.kontext.aktuellSort.split('__')[1] === 'Hoch' ? pfeilHoch : props.kontext.aktuellSort.split('__')[1] === 'Runter' ? pfeilRunter : null) :
+                    null
+            }
+                 alt='' className='SortButtonIcon'  width='15px' height='15px'></img>
         </button>
     )
 }
