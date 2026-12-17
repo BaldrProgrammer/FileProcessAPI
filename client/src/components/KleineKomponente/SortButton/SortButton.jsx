@@ -9,7 +9,7 @@ function SortButton(props) {
         if (parameter === 'Name') {
             let neuOrdnerListe
             let neuDateiListe
-            if (props.kontext.aktuellSort === 'Name__Hoch') {
+            if (sortRichtung === 'Hoch') {
                 neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => b.name.localeCompare(a.name))
                 neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => b.name.localeCompare(a.name))
                 props.kontext.setAktuellSort('Name__Runter')
@@ -27,7 +27,7 @@ function SortButton(props) {
             }
             let neuOrdnerListe
             let neuDateiListe
-            if (props.kontext.aktuellSort === 'Änderung__Hoch') {
+            if (sortRichtung === 'Hoch') {
                 neuOrdnerListe = props.kontext.ordnerListe.toSorted((a, b) => getIso(b.letztAnderung).localeCompare(getIso(a.letztAnderung)))
                 neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => getIso(b.letztAnderung).localeCompare(getIso(a.letztAnderung)))
                 props.kontext.setAktuellSort('Änderung__Runter')
@@ -41,7 +41,7 @@ function SortButton(props) {
         }
         else if (parameter === 'Größe') {
             let neuDateiListe
-            if (props.kontext.aktuellSort === 'Größe__Hoch') {
+            if (sortRichtung === 'Hoch') {
                 neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => {return b.grosse - a.grosse})
                 props.kontext.setAktuellSort('Größe__Runter')
             } else {
