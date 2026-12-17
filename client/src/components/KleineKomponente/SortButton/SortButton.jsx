@@ -37,7 +37,14 @@ function SortButton(props) {
             props.kontext.setDateiListe(neuDateiListe)
         }
         else if (parameter === 'Größe') {
-            const neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => {return a.grosse - b.grosse})
+            let neuDateiListe
+            if (props.kontext.aktuellSort === 'Größe__Hoch') {
+                neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => {return b.grosse - a.grosse})
+                props.kontext.setAktuellSort('Größe__Runter')
+            } else {
+                neuDateiListe = props.kontext.dateiListe.toSorted((a, b) => {return a.grosse - b.grosse})
+                props.kontext.setAktuellSort('Größe__Hoch')
+            }
             props.kontext.setDateiListe(neuDateiListe)
         }
     }
