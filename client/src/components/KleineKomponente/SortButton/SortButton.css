@@ -20,6 +20,11 @@
     background: rgb(245, 245, 245);
 }
 
+.SortButton:active, .NameSortButton:active {
+    color: rgb(40, 40, 40);
+    background: rgb(240, 240, 240);
+}
+
 
 .NameSortButton {
     width: 950px;
