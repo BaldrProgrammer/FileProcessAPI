@@ -56,12 +56,7 @@ function SortButton(props) {
         <button className={props.text === 'Name' ? 'NameSortButton' : 'SortButton'} onClick={() => sortButton(props.text)}>
             {props.text}
             { sortFeld === props.text ?
-                <img src={
-                    props.kontext.aktuellSort.split('__')[0] === props.text ?
-                        (props.kontext.aktuellSort.split('__')[1] === 'Hoch' ? pfeilHoch : props.kontext.aktuellSort.split('__')[1] === 'Runter' ? pfeilRunter : null) :
-                        null
-                }
-                     alt='' className='SortButtonIcon'  width='15px' height='15px'></img>
+                <img src={sortRichtung === 'Hoch' ? pfeilHoch : sortRichtung === 'Runter' ? pfeilRunter : null} alt='' className='SortButtonIcon'  width='15px' height='15px'></img>
             : null }
 
         </button>
