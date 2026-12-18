@@ -22,8 +22,18 @@ function Ordner(props) {
         props.setMenu(null)
         if (e.ctrlKey || e.metaKey) {
             kontext.setObjekteAusgewahlt(new Set([...kontext.objekteAusgewahlt, props.args.id]))
+        } else if (e.shiftKey) {
+            const Objekte = [...kontext.ordnerListe, ...kontext.dateiListe]
+            let objekteIndizes = [
+                Objekte.findIndex((obj) => {return obj.id === [...kontext.objekteAusgewahlt][0]}),
+                Objekte.findIndex((obj) => {return obj.id === props.args.id})
+            ].sort()
+            let ausgewahltIndizes = []
+            for (const Obj of Objekte.slice(objekteIndizes[0], objekteIndizes[1]+1)) {
+                ausgewahltIndizes.push(Obj.id)
+            }
+            kontext.setObjekteAusgewahlt(new Set(ausgewahltIndizes))
         } else {
-            kontext.setObjekteAusgewahlt(new Set())
             kontext.setObjekteAusgewahlt(new Set([props.args.id]))
         }
     }
