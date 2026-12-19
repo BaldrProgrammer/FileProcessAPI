@@ -7,6 +7,7 @@ import videoIcon from '../../../assets/dateiIcon/dateiIconVideo.png'
 import textIcon from '../../../assets/dateiIcon/dateiIconText.png'
 import AuswahlenCheckbox from "../AuswahlenCheckbox/AuswahlenCheckbox.jsx";
 import FavoritenButton from "../FavoritenButton/FavoritenButton.jsx";
+import objektWahlen from "../../../allgemeineFunktionen/objektWahlen.js";
 
 const DATEIENDUNGEN_UND_ICONS = {
     txt: textIcon,
@@ -62,27 +63,6 @@ function Datei(props) {
         setIstAktiv(false)
     }
 
-    function dateiWahlen(e) {
-        e.stopPropagation();
-        props.setMenu(null)
-        if (e.ctrlKey || e.metaKey) {
-            kontext.setObjekteAusgewahlt(new Set([...kontext.objekteAusgewahlt, props.args.id]))
-        } else if (e.shiftKey) {
-            const Objekte = [...kontext.ordnerListe, ...kontext.dateiListe]
-            let objekteIndizes = [
-                Objekte.findIndex((obj) => {return obj.id === ([...kontext.objekteAusgewahlt][0] ?? props.args.id)}),
-                Objekte.findIndex((obj) => {return obj.id === props.args.id})
-            ].sort()
-            let ausgewahltIndizes = []
-            for (const Obj of Objekte.slice(objekteIndizes[0], objekteIndizes[1]+1)) {
-                ausgewahltIndizes.push(Obj.id)
-            }
-            kontext.setObjekteAusgewahlt(new Set(ausgewahltIndizes))
-        } else {
-            kontext.setObjekteAusgewahlt(new Set([props.args.id]))
-        }
-    }
-
     function dateiOffnen(dateiPfad) {
         console.log(`${dateiPfad} öffnet sich`)
     }
@@ -91,7 +71,7 @@ function Datei(props) {
     return (
         <div  className={`dateiVerpackung ${kontext.objekteAusgewahlt.has(props.args.id) ? 'ausgewahlt' : ''}`}
               ref={props.ref} onContextMenu={(e) => {props.handleContextMenu(e, { id: props.args.id })}}
-              onClick={dateiWahlen}
+              onClick={(e) => objektWahlen({ e: e, args: props.args, kontext: kontext })}
               onDoubleClick={() => dateiOffnen(props.args.dateiPfad)}
               onMouseEnter={ordnerMausEin}
               onMouseLeave={ordnerMausAus}
