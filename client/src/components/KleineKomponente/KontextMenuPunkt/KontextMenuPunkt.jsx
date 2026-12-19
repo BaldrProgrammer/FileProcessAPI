@@ -124,6 +124,8 @@ function LoschenPunkt() {
                 .findIndex((i) => { return i.id === kontext.menu.id })
             kontext.dateiListe.splice(loschenIndex, 1)
         }
+        kontext.objekteAusgewahlt.delete(kontext.menu.id)
+        kontext.setObjekteAusgewahlt(new Set([...kontext.objekteAusgewahlt]))
     }
 
     return (
