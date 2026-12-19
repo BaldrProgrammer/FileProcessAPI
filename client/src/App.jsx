@@ -3,9 +3,8 @@ import HauptVerpackung from "./components/GrosseTeileKomponente/HauptVerpackung/
 
 import OrdnerDateiKontextMenu from "./components/KleineKomponente/OrdnerDateiKontextMenu/OrdnerDateiKontextMenu.jsx";
 import {HauptContext} from "./context/HauptContext.js";
-import {useState, useEffect, useRef} from 'react';
+import {useState} from 'react';
 import './App.css'
-import favoriteEintragen from "./allgemeineFunktionen/favoriteEintragen.js";
 
 
 function App() {

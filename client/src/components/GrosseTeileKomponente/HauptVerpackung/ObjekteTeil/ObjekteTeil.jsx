@@ -31,7 +31,7 @@ function ObjekteTeil({kontext}) {
         return () => {
             window.removeEventListener('keydown', tasteDrucken)
         }
-    }, [kontext.objekteAusgewahlt])
+    }, [kontext])
 
     return (
         <div className="objekteTeil">
