@@ -111,8 +111,8 @@ function EigenschaftenPunkt() {
     )
 }
 
-function LoeschenPunkt(kontext) {
-    return <KontextMenuPunkt text='Löschen' onClick={() => objektLoeschen(kontext)}/>
+function LoeschenPunkt({ kontext }) {
+    return <KontextMenuPunkt text='Löschen' onClick={() => objektLoeschen({ kontext: kontext })}/>
 }
 
 export {

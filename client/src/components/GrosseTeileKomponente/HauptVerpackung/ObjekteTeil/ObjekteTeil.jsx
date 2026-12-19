@@ -2,6 +2,7 @@ import {useRef, useEffect} from "react";
 import Ordner from "../../../../components/KleineKomponente/Ordner/Ordner.jsx";
 import Datei from "../../../../components/KleineKomponente/Datei/Datei.jsx";
 import favoriteEintragen from "../../../../allgemeineFunktionen/favoriteEintragen.js";
+import objektLoeschen from "../../../../allgemeineFunktionen/objektLoeschen.js";
 import './ObjekteTeil.css'
 
 function ObjekteTeil({kontext}) {
