@@ -5,6 +5,7 @@ import OrdnerDateiKontextMenu from "./components/KleineKomponente/OrdnerDateiKon
 import {HauptContext} from "./context/HauptContext.js";
 import {useState, useEffect, useRef} from 'react';
 import './App.css'
+import favoriteEintragen from "./allgemeineFunktionen/favoriteEintragen.js";
 
 
 function App() {
@@ -41,19 +42,6 @@ function App() {
             setMenu(null);
         }
     }
-
-    useEffect(() => { // haupt useEffect
-        function tasteDrucken(e) {
-            if (e.key === 'Escape') {
-                if (objekteAusgewahlt.size > 0) { setObjekteAusgewahlt(new Set()) }
-            }
-        }
-
-        window.addEventListener('keydown', tasteDrucken)
-        return () => {
-            window.removeEventListener('keydown', tasteDrucken)
-        }
-    }, [objekteAusgewahlt])
 
     return (
         <HauptContext.Provider value={{

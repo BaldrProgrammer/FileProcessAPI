@@ -1,9 +1,9 @@
-import {useRef} from "react";
+import {useRef, useEffect} from "react";
 import Ordner from "../../../../components/KleineKomponente/Ordner/Ordner.jsx";
 import Datei from "../../../../components/KleineKomponente/Datei/Datei.jsx";
 import './ObjekteTeil.css'
 
-function ObjekteTeil({ kontext }) {
+function ObjekteTeil({kontext}) {
     const ordnerRef = useRef(new Map())
     const dateiRef = useRef(new Map())
 
@@ -15,6 +15,20 @@ function ObjekteTeil({ kontext }) {
         }
     }
 
+    useEffect(() => { // haupt useEffect
+        function tasteDrucken(e) {
+            if (e.key === 'Escape') {
+                if (kontext.objekteAusgewahlt.size > 0) {
+                    kontext.setObjekteAusgewahlt(new Set())
+                }
+            }
+        }
+
+        window.addEventListener('keydown', tasteDrucken)
+        return () => {
+            window.removeEventListener('keydown', tasteDrucken)
+        }
+    }, [kontext.objekteAusgewahlt])
 
     return (
         <div className="objekteTeil">
