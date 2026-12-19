@@ -1,6 +1,7 @@
 import {useRef, useEffect} from "react";
 import Ordner from "../../../../components/KleineKomponente/Ordner/Ordner.jsx";
 import Datei from "../../../../components/KleineKomponente/Datei/Datei.jsx";
+import favoriteEintragen from "../../../../allgemeineFunktionen/favoriteEintragen.js";
 import './ObjekteTeil.css'
 
 function ObjekteTeil({kontext}) {
@@ -21,6 +22,8 @@ function ObjekteTeil({kontext}) {
                 if (kontext.objekteAusgewahlt.size > 0) {
                     kontext.setObjekteAusgewahlt(new Set())
                 }
+            } else if (e.code === 'KeyF') {
+                favoriteEintragen({ kontext: kontext, ids: kontext.objekteAusgewahlt })
             }
         }
 
