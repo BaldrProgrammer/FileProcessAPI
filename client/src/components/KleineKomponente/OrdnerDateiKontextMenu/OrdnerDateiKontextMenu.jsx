@@ -9,7 +9,7 @@ import {
     EinfugenPunkt,
     AusschneidenPunkt,
     EigenschaftenPunkt,
-    LoschenPunkt
+    LoeschenPunkt
 } from '../KontextMenuPunkt/KontextMenuPunkt.jsx'
 import './OrdnerDateiKontextMenu.css'
 
@@ -32,7 +32,7 @@ function OrdnerDateiKontextMenu(props) {
             <AusschneidenPunkt/>
             <hr/>
             <EigenschaftenPunkt/>
-            <LoschenPunkt/>
+            <LoeschenPunkt kontext={kontext}/>
         </div>
     );
 }

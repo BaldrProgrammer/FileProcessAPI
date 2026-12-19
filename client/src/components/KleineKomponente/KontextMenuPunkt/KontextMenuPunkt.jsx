@@ -1,5 +1,7 @@
 import {useContext} from "react";
 import {HauptContext} from "../../../context/HauptContext.js";
+import favoriteEintragen from "../../../allgemeineFunktionen/favoriteEintragen.js";
+import objektLoeschen from "../../../allgemeineFunktionen/objektLoeschen.js";
 import './KontextMenuPunkt.css'
 import herunterladenIcon from '../../../assets/punktIcon/punktIconHerunterladen.png'
 import teilenIcon from '../../../assets/punktIcon/punktIconTeilen.png'
@@ -10,7 +12,6 @@ import einfugenIcon from '../../../assets/punktIcon/punktIconEinfugen.png'
 import ausschneidenIcon from '../../../assets/punktIcon/punktIconAusschneiden.png'
 import eigenschaftenIcon from '../../../assets/punktIcon/punktIconEigenschaften.png'
 import loschenIcon from '../../../assets/punktIcon/punktIconLoschen.png'
-import favoriteEintragen from "../../../allgemeineFunktionen/favoriteEintragen.js";
 
 const BUTTONS_UND_ICONS = {
     Herunterladen: herunterladenIcon,
@@ -57,9 +58,7 @@ function TeilenPunkt() {
 }
 
 function FavoritenPunkt(kontext) {
-    return (
-        <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext)}}/>
-    )
+    return <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext)}}/>
 }
 
 function UmbenennenPunkt() {
@@ -112,25 +111,8 @@ function EigenschaftenPunkt() {
     )
 }
 
-function LoschenPunkt() {
-    function loschen(kontext) {
-        let loschenIndex
-        if (kontext.menu.id.split('__')[0] === 'Ordner') {
-            loschenIndex = kontext.ordnerListe
-                .findIndex((i) => { return i.id === kontext.menu.id })
-            kontext.ordnerListe.splice(loschenIndex, 1)
-        } else if (kontext.menu.id.split('__')[0] === 'Datei') {
-            loschenIndex = kontext.dateiListe
-                .findIndex((i) => { return i.id === kontext.menu.id })
-            kontext.dateiListe.splice(loschenIndex, 1)
-        }
-        kontext.objekteAusgewahlt.delete(kontext.menu.id)
-        kontext.setObjekteAusgewahlt(new Set([...kontext.objekteAusgewahlt]))
-    }
-
-    return (
-        <KontextMenuPunkt text='Löschen' onClick={loschen}/>
-    )
+function LoeschenPunkt(kontext) {
+    return <KontextMenuPunkt text='Löschen' onClick={() => objektLoeschen(kontext)}/>
 }
 
 export {
@@ -142,5 +124,5 @@ export {
     EinfugenPunkt,
     AusschneidenPunkt,
     EigenschaftenPunkt,
-    LoschenPunkt
+    LoeschenPunkt
 }
