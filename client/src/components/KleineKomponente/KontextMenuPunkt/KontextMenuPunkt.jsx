@@ -114,7 +114,16 @@ function EigenschaftenPunkt() {
 
 function LoschenPunkt() {
     function loschen(kontext) {
-        console.log(`LoschenPunkt auf ${kontext.menu.id.split('__')[0]} mit ID = ${kontext.menu.id.split('__')[1]}`)
+        let loschenIndex
+        if (kontext.menu.id.split('__')[0] === 'Ordner') {
+            loschenIndex = kontext.ordnerListe
+                .findIndex((i) => { return i.id === kontext.menu.id })
+            kontext.ordnerListe.splice(loschenIndex, 1)
+        } else if (kontext.menu.id.split('__')[0] === 'Datei') {
+            loschenIndex = kontext.dateiListe
+                .findIndex((i) => { return i.id === kontext.menu.id })
+            kontext.dateiListe.splice(loschenIndex, 1)
+        }
     }
 
     return (

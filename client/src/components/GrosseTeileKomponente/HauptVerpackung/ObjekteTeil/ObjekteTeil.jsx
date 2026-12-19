@@ -11,7 +11,6 @@ function ObjekteTeil({kontext}) {
     function handleContextMenu(e, props) {
         e.preventDefault();
         if (kontext.menu === null) {
-            console.log(kontext)
             kontext.setMenu({x: e.clientX, y: e.clientY, id: props.id});
         }
     }
