@@ -22,6 +22,8 @@ function ObjekteTeil({kontext}) {
                 if (kontext.objekteAusgewahlt.size > 0) {
                     kontext.setObjekteAusgewahlt(new Set())
                 }
+            } else if (e.key === 'Delete') {
+                objektLoeschen({ kontext: kontext, ids: kontext.objekteAusgewahlt })
             } else if (e.code === 'KeyF') {
                 favoriteEintragen({ kontext: kontext, ids: kontext.objekteAusgewahlt })
             }

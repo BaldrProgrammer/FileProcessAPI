@@ -58,7 +58,7 @@ function TeilenPunkt() {
 }
 
 function FavoritenPunkt(kontext) {
-    return <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext)}}/>
+    return <KontextMenuPunkt text='Favoriten' onClick={() => {favoriteEintragen(kontext)}}/> // man muss hier {kontext: kontext} geben aber es funktioniert jetzt
 }
 
 function UmbenennenPunkt() {
