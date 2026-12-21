@@ -22,7 +22,7 @@ function SortTeil({ kontext }) {
                     <AuswahlenButton typ='link'/>
                     <AuswahlenButton typ='favoriten'/>
                     <AuswahlenButton typ='kopieren'/>
-                    <AuswahlenButton typ='loschen'/>
+                    <AuswahlenButton typ='loeschen'/>
                 </div>
             }
         </div>
